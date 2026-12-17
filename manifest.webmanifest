@@ -1,8 +1,8 @@
 {
   "name": "Bear Jump",
   "short_name": "Bear Jump",
-  "lang": "de",
-  "description": "Fallschirmspiel mit Bären: 500 Level und Partys mit bis zu 10 Freunden.",
+  "lang": "en",
+  "description": "Skydiving game with bears: 500 levels and parties with up to 10 friends. In English and German.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

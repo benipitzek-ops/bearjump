@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0d2240">
 <title>Bear Jump</title>
-<meta name="description" content="Bear Jump: Spring mit deinem Bären aus dem Flugzeug, weich Felskanten und Adlern aus und zieh in der grünen Zone den Fallschirm. 500 Level, dazu Partys mit bis zu 10 Freunden.">
+<meta name="description" content="Bear Jump: jump out of the plane with your bear, dodge rock ledges and eagles and pull your parachute in the green zone. 500 levels plus parties with up to 10 friends. · Fallschirmspiel mit Bären: 500 Level und Partys mit bis zu 10 Freunden. Deutsch und Englisch.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta property="og:title" content="Bear Jump">
-<meta property="og:description" content="Fallschirmspiel mit Bären: 500 Level und Partys mit bis zu 10 Freunden.">
+<meta property="og:description" content="Skydiving game with bears: 500 levels and parties with up to 10 friends. · Fallschirmspiel mit Bären: 500 Level und Partys mit bis zu 10 Freunden.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="icons/icon-512.png">
 <link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -55,6 +55,11 @@ h1 img{width:52px;height:52px}
 h2{font-size:30px}
 h3{font-size:20px}
 .lead{margin:0;font-weight:700;color:var(--muted);line-height:1.35}
+.langrow{display:flex;justify-content:flex-end;margin:-8px -6px -16px}
+.lang{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--ice)}
+.lang button{border:0;background:transparent;color:var(--muted);font:900 13px var(--f-body);letter-spacing:.04em;min-width:42px;min-height:34px;padding:0 10px;border-radius:999px;cursor:pointer;touch-action:manipulation}
+.lang button.sel{background:var(--navy);color:#fff}
+.lang button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0;padding:0;list-style:none;counter-reset:st}
 .steps li{counter-increment:st;background:var(--ice);border-radius:12px;padding:8px 8px 9px;font-size:12.5px;font-weight:800;line-height:1.25;display:grid;align-content:start}
 .steps li::before{content:counter(st);display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;margin-bottom:4px}
@@ -227,45 +232,46 @@ details.world .lvb:not(.next):not(.done){background:#fff}
 </style>
 </head>
 <body>
-<canvas id="cv" aria-label="Spielszene: Bären auf der Laderampe eines Flugzeugs über einer Bergschlucht"></canvas>
+<canvas id="cv" data-ta aria-label="Spielszene: Bären auf der Laderampe eines Flugzeugs über einer Bergschlucht"></canvas>
 <div id="ui">
-  <section id="s-menu" class="screen on" aria-label="Hauptmenü">
+  <section id="s-menu" class="screen on" data-ta aria-label="Hauptmenü">
     <div class="card">
+      <div class="langrow"><div id="langSw" class="lang" role="group" data-ta aria-label="Sprache"><button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div></div>
       <h1><img id="logo" alt=""><span>Bear Jump</span></h1>
-      <p class="lead">Spring hinten aus dem Flugzeug, sobald die Startlichter ausgehen, folg den Kurven der Schlucht und zieh in der grünen Zone den Fallschirm. Adler bremsen dich ein wenig, Ballone stark. Plattformen und Felskanten sind tödlich: Dann geht es zurück ins Flugzeug. Rote Marken unten im Bild zeigen dir, wo gleich eine kommt.</p>
+      <p class="lead" data-t>Spring hinten aus dem Flugzeug, sobald die Startlichter ausgehen, folg den Kurven der Schlucht und zieh in der grünen Zone den Fallschirm. Adler bremsen dich ein wenig, Ballone stark. Plattformen und Felskanten sind tödlich: Dann geht es zurück ins Flugzeug. Rote Marken unten im Bild zeigen dir, wo gleich eine kommt.</p>
       <ol class="steps">
-        <li>Lichter aus: tippen<span>Bär springt</span></li>
-        <li>Mit ◀ ▶ lenken<span>Hindernissen ausweichen</span></li>
-        <li>In der Zone tippen<span>Je tiefer, desto schneller</span></li>
+        <li data-t>Lichter aus: tippen<span data-t>Bär springt</span></li>
+        <li data-t>Mit ◀ ▶ lenken<span data-t>Hindernissen ausweichen</span></li>
+        <li data-t>In der Zone tippen<span data-t>Je tiefer, desto schneller</span></li>
       </ol>
-      <div id="invite" class="invite" hidden>Du bist zur Party <span class="code" id="invCode"></span> eingeladen. Wähl Namen und Bär, dann tipp auf Beitreten.</div>
-      <label for="inName">Dein Name</label>
-      <input id="inName" maxlength="16" autocomplete="nickname" placeholder="Dein Spitzname" enterkeyhint="done">
-      <div class="lbl" id="pickLbl">Dein Bär <span id="pickName"></span></div>
+      <div id="invite" class="invite" hidden data-t>Du bist zur Party <span class="code" id="invCode"></span> eingeladen. Wähl Namen und Bär, dann tipp auf Beitreten.</div>
+      <label for="inName" data-t>Dein Name</label>
+      <input id="inName" maxlength="16" autocomplete="nickname" data-tp placeholder="Dein Spitzname" enterkeyhint="done">
+      <div class="lbl" id="pickLbl" data-t>Dein Bär <span id="pickName"></span></div>
       <div id="pick" class="pick" role="radiogroup" aria-labelledby="pickLbl"></div>
-      <div class="hline"><span class="hchip" id="honeyM" aria-label="Dein Honig"></span><span class="net">Mit Honig schaltest du weitere Bären frei.</span></div>
+      <div class="hline"><span class="hchip" id="honeyM" data-ta aria-label="Dein Honig"></span><span class="net" data-t>Mit Honig schaltest du weitere Bären frei.</span></div>
       <button id="bSolo" class="btn navy big">Solo: 500 Level</button>
       <p class="net" id="soloInfo" style="text-align:center;margin-top:-4px"></p>
       <button id="bCreate" class="btn primary big">Party erstellen</button>
       <div class="join">
-        <label for="inCode" class="sr">Party-Code</label>
+        <label for="inCode" class="sr" data-t>Party-Code</label>
         <input id="inCode" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go">
         <button id="bJoin" class="btn">Beitreten</button>
       </div>
       <p class="net" id="netInfo">Verbindung wird vorbereitet …</p>
-      <button id="bInstall" class="btn" hidden>Als App installieren</button>
-      <p class="net" style="text-align:center"><a href="https://netdrafts.com/impressum/" target="_blank" rel="noopener" style="color:inherit">Impressum</a> · <a href="datenschutz.html" target="_blank" rel="noopener" style="color:inherit">Datenschutz</a></p>
+      <button id="bInstall" class="btn" hidden data-t>Als App installieren</button>
+      <p class="net" style="text-align:center"><a href="https://netdrafts.com/impressum/" target="_blank" rel="noopener" style="color:inherit" data-t>Impressum</a> · <a href="datenschutz.html" data-lhref="datenschutz.html" target="_blank" rel="noopener" style="color:inherit" data-t>Datenschutz</a></p>
       <p class="net" id="installHint" hidden></p>
     </div>
   </section>
 
-  <section id="s-levels" class="screen" aria-label="Levelauswahl">
+  <section id="s-levels" class="screen" data-ta aria-label="Levelauswahl">
     <div class="card">
-      <div class="lvhead"><h2>Solo</h2><span class="hchip" id="honeyLv" aria-label="Dein Honig"></span><button id="bLvBack" class="btn ghost">Zurück zum Menü</button></div>
+      <div class="lvhead"><h2>Solo</h2><span class="hchip" id="honeyLv" data-ta aria-label="Dein Honig"></span><button id="bLvBack" class="btn ghost" data-t>Zurück zum Menü</button></div>
       <div class="stats">
-        <div class="stat"><b id="stDone">0</b>von 500 geschafft</div>
-        <div class="stat"><b id="stStars">0</b>von 1500 Sternen</div>
-        <div class="stat"><b id="stRx">–</b>beste Reaktion</div>
+        <div class="stat" data-t><b id="stDone">0</b>von 500 geschafft</div>
+        <div class="stat" data-t><b id="stStars">0</b>von 1500 Sternen</div>
+        <div class="stat" data-t><b id="stRx">–</b>beste Reaktion</div>
       </div>
       <button id="bLvGo" class="btn primary big">Level 1 spielen</button>
       <button id="bUnlock" class="btn" aria-pressed="false">Testmodus: alle Level öffnen</button>
@@ -274,7 +280,7 @@ details.world .lvb:not(.next):not(.done){background:#fff}
     </div>
   </section>
 
-  <section id="s-lres" class="screen" aria-label="Levelergebnis">
+  <section id="s-lres" class="screen" data-ta aria-label="Levelergebnis">
     <div class="card">
       <h2 id="lrTitle">Level 1 geschafft!</h2>
       <div class="bigstars" id="lrStars" aria-label=""><span>★</span><span>★</span><span>★</span></div>
@@ -282,7 +288,7 @@ details.world .lvb:not(.next):not(.done){background:#fff}
       <dl class="kv" id="lrKv"></dl>
       <p class="tip" id="lrTip" hidden></p>
       <button id="bLrNext" class="btn primary big">Weiter</button>
-      <div class="row"><button id="bLrRetry" class="btn">Nochmal</button><button id="bLrMenu" class="btn">Levelauswahl</button></div>
+      <div class="row"><button id="bLrRetry" class="btn" data-t>Nochmal</button><button id="bLrMenu" class="btn" data-t>Levelauswahl</button></div>
     </div>
   </section>
 
@@ -291,33 +297,33 @@ details.world .lvb:not(.next):not(.done){background:#fff}
       <h2>Party <span id="lCode" class="code"></span></h2>
       <p class="sub" id="lSub">Schick deinen Freunden den Link oder den Code.</p>
       <div class="row">
-        <button id="bCopyLink" class="btn primary">Link kopieren</button>
-        <button id="bCopyCode" class="btn">Code kopieren</button>
+        <button id="bCopyLink" class="btn primary" data-t>Link kopieren</button>
+        <button id="bCopyCode" class="btn" data-t>Code kopieren</button>
       </div>
-      <label for="lLink" class="sr">Einladungslink</label>
+      <label for="lLink" class="sr" data-t>Einladungslink</label>
       <input id="lLink" class="linkbox" readonly>
-      <div class="lbl">Spieler <span id="lCount"></span></div>
+      <div class="lbl" data-t>Spieler <span id="lCount"></span></div>
       <ol id="lPlayers" class="plist"></ol>
-      <div class="lbl" id="pick2Lbl">Bär wechseln <span class="hchip" id="honey2" aria-label="Dein Honig"></span></div>
+      <div class="lbl" id="pick2Lbl" data-t>Bär wechseln <span class="hchip" id="honey2" data-ta aria-label="Dein Honig"></span></div>
       <div id="pick2" class="pick small" role="radiogroup" aria-labelledby="pick2Lbl"></div>
       <div id="hostBox" hidden style="display:grid;gap:8px">
-        <div class="lbl">Runden</div>
+        <div class="lbl" data-t>Runden</div>
         <div class="seg" id="segRounds">
           <button data-r="3">3</button><button data-r="5">5</button><button data-r="7">7</button>
         </div>
-        <div class="lbl">Schwierigkeit</div>
+        <div class="lbl" data-t>Schwierigkeit</div>
         <div class="seg" id="segDiff">
-          <button data-d="0">Leicht</button><button data-d="1">Mittel</button><button data-d="2">Schwer</button><button data-d="3">Extrem</button>
+          <button data-d="0" data-t>Leicht</button><button data-d="1" data-t>Mittel</button><button data-d="2" data-t>Schwer</button><button data-d="3" data-t>Extrem</button>
         </div>
       </div>
       <button id="bStart" class="btn primary big" hidden>Spiel starten</button>
-      <p id="waitHost" class="sub">Warte, bis der Host das Spiel startet …</p>
-      <button id="bLeave1" class="btn ghost">Party verlassen</button>
+      <p id="waitHost" class="sub" data-t>Warte, bis der Host das Spiel startet …</p>
+      <button id="bLeave1" class="btn ghost" data-t>Party verlassen</button>
       <p class="net" id="lNet"></p>
     </div>
   </section>
 
-  <section id="s-results" class="screen" aria-label="Rundenergebnis">
+  <section id="s-results" class="screen" data-ta aria-label="Rundenergebnis">
     <div class="card">
       <h2 id="rTitle">Runde 1</h2>
       <ol id="rList" class="rlist"></ol>
@@ -326,14 +332,14 @@ details.world .lvb:not(.next):not(.done){background:#fff}
     </div>
   </section>
 
-  <section id="s-final" class="screen" aria-label="Endstand">
+  <section id="s-final" class="screen" data-ta aria-label="Endstand">
     <div class="card">
       <h2 id="fTitle">Endstand</h2>
       <div id="podium" class="podium"></div>
       <ol id="fList" class="rlist"></ol>
-      <button id="bAgain" class="btn primary big" hidden>Nochmal spielen</button>
-      <p id="fWait" class="sub">Der Host kann gleich eine neue Partie starten.</p>
-      <button id="bLeave2" class="btn ghost">Party verlassen</button>
+      <button id="bAgain" class="btn primary big" hidden data-t>Nochmal spielen</button>
+      <p id="fWait" class="sub" data-t>Der Host kann gleich eine neue Partie starten.</p>
+      <button id="bLeave2" class="btn ghost" data-t>Party verlassen</button>
     </div>
   </section>
 
@@ -342,9 +348,9 @@ details.world .lvb:not(.next):not(.done){background:#fff}
     <div class="pill" id="tPill"><b id="hTime">0.00</b> s</div>
     <div style="display:grid;gap:6px;justify-items:end">
       <div class="hbtns">
-        <button class="ibtn" id="bRetry" aria-label="Level neu starten" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4.5h4.5"/></svg></button>
+        <button class="ibtn" id="bRetry" data-ta aria-label="Level neu starten" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4.5h4.5"/></svg></button>
         <button class="ibtn" id="bMute" aria-label="Ton aus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="muteWave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
-        <button class="ibtn" id="bQuit" aria-label="Beenden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button class="ibtn" id="bQuit" data-ta aria-label="Beenden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="pill" id="hAlt">520 m</div>
     </div>
@@ -354,20 +360,20 @@ details.world .lvb:not(.next):not(.done){background:#fff}
   <div id="big"></div>
   <div id="hint"></div>
   <div id="ctrl">
-    <button class="mv" id="bL" aria-label="Nach links"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4.5 7 12l8.5 7.5z"/></svg></button>
-    <button class="mv" id="bR" aria-label="Nach rechts"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 4.5 17 12l-8.5 7.5z"/></svg></button>
+    <button class="mv" id="bL" data-ta aria-label="Nach links"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4.5 7 12l8.5 7.5z"/></svg></button>
+    <button class="mv" id="bR" data-ta aria-label="Nach rechts"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 4.5 17 12l-8.5 7.5z"/></svg></button>
   </div>
   <div id="toast" role="status"></div>
   <div id="confirm" role="dialog" aria-modal="true" aria-labelledby="cfTxt">
     <div class="card">
-      <p class="sub" id="cfTxt" style="color:var(--navy);font-size:18px">Party wirklich verlassen?</p>
-      <div class="row"><button class="btn" id="cfNo">Bleiben</button><button class="btn primary" id="cfYes">Verlassen</button></div>
+      <p class="sub" id="cfTxt" style="color:var(--navy);font-size:18px" data-t>Party wirklich verlassen?</p>
+      <div class="row"><button class="btn" id="cfNo" data-t>Bleiben</button><button class="btn primary" id="cfYes" data-t>Verlassen</button></div>
     </div>
   </div>
   <div id="bears" role="dialog" aria-modal="true" aria-labelledby="bearsT">
     <div class="card">
-      <div class="lvhead"><h2 id="bearsT">Bären</h2><span class="hchip" id="honeyB" aria-label="Dein Honig"></span><button id="bBearsX" class="btn ghost">Schließen</button></div>
-      <p class="net">Honig gibt es für neue Sterne (10 je Stern) und für Party-Runden. Je seltener ein Bär, desto mehr kann er: eigener Fallschirm, Spur beim Fallen, Landeeffekt.</p>
+      <div class="lvhead"><h2 id="bearsT" data-t>Bären</h2><span class="hchip" id="honeyB" data-ta aria-label="Dein Honig"></span><button id="bBearsX" class="btn ghost" data-t>Schließen</button></div>
+      <p class="net" data-t>Honig gibt es für neue Sterne (10 je Stern) und für Party-Runden. Je seltener ein Bär, desto mehr kann er: eigener Fallschirm, Spur beim Fallen, Landeeffekt.</p>
       <div id="bearList" style="display:grid;gap:8px"></div>
     </div>
   </div>
@@ -377,7 +383,7 @@ details.world .lvb:not(.next):not(.done){background:#fff}
       <h2 id="sdName"></h2>
       <span class="rbadge" id="sdRar"></span>
       <p class="sub" id="sdTxt" style="color:var(--navy)"></p>
-      <div class="row"><button class="btn" id="sdNo">Zurück</button><button class="btn primary" id="sdYes">Freischalten</button></div>
+      <div class="row"><button class="btn" id="sdNo" data-t>Zurück</button><button class="btn primary" id="sdYes">Freischalten</button></div>
     </div>
   </div>
 </div>
@@ -450,8 +456,8 @@ const DIFF = [{n:'Leicht', base:1, step:1}, {n:'Mittel', base:11, step:14}, {n:'
 const $ = id => document.getElementById(id);
 const rid = n => { let s=''; const a='abcdefghijkmnpqrstuvwxyz23456789'; const r=new Uint32Array(n); crypto.getRandomValues(r); for (const x of r) s+=a[x%a.length]; return s; };
 const genCode = () => { let s=''; const r=new Uint32Array(5); crypto.getRandomValues(r); for (const x of r) s+=ALPH[x%ALPH.length]; return s; };
-const fmt = ms => (ms/1000).toFixed(2).replace('.', ',');
-const fmt3 = ms => (ms/1000).toFixed(3).replace('.', ',');
+const fmt = ms => (ms/1000).toFixed(2).replace('.', DEC);
+const fmt3 = ms => (ms/1000).toFixed(3).replace('.', DEC);
 const STRIP = new RegExp('[\\u0000-\\u001f\\u007f\\u200b-\\u200f\\u2028-\\u202e\\u2066-\\u2069]','g');
 const str = (v,n) => typeof v==='string' ? v.replace(STRIP,'').slice(0,n) : '';
 const int = (v,a,b) => { const n=Math.round(+v); return Number.isFinite(n) ? clamp(n,a,b) : a; };
@@ -464,6 +470,322 @@ let toastT = 0;
 function toast(msg, ms){ const t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'), ms||3200); }
 function setT(el, txt){ if (el._t !== txt){ el._t = txt; el.textContent = txt; } }
 function setCls(el, cls){ if (el._c !== cls){ el._c = cls; el.className = cls; } }
+
+/* ============================== Sprache ============================== */
+/* Deutsch steht im Quelltext. EN enthält die englische Fassung dazu (Schlüssel = deutscher Text, {0} {1} = Platzhalter).
+   T('…') liefert den Text in der gewählten Sprache; fehlt ein Eintrag, bleibt der deutsche Text stehen.
+   Feste Texte im HTML tragen data-t (Text), data-ta (aria-label) oder data-tp (placeholder) und werden von applyLang() gesetzt.
+   Neue Texte: im Code T('Deutscher Text') schreiben und hier die Übersetzung ergänzen (tests/sprache.py meldet, was fehlt). */
+const EN = {
+  "Spielszene: Bären auf der Laderampe eines Flugzeugs über einer Bergschlucht": "Game scene: bears on the loading ramp of a plane above a mountain canyon",
+  "Hauptmenü": "Main menu",
+  "Levelauswahl": "Level select",
+  "Levelergebnis": "Level result",
+  "Rundenergebnis": "Round result",
+  "Endstand": "Final standings",
+  "Sprache": "Language",
+  "Spring hinten aus dem Flugzeug, sobald die Startlichter ausgehen, folg den Kurven der Schlucht und zieh in der grünen Zone den Fallschirm. Adler bremsen dich ein wenig, Ballone stark. Plattformen und Felskanten sind tödlich: Dann geht es zurück ins Flugzeug. Rote Marken unten im Bild zeigen dir, wo gleich eine kommt.": "Jump out the back of the plane as soon as the start lights go out, follow the bends of the canyon and pull your parachute in the green zone. Eagles slow you down a little, balloons a lot. Platforms and rock ledges are deadly: then it's back to the plane. Red markers at the bottom of the screen show you where one is coming up.",
+  "Lichter aus: tippen": "Lights out: tap",
+  "Bär springt": "Bear jumps",
+  "Mit ◀ ▶ lenken": "Steer: ◀ ▶",
+  "Hindernissen ausweichen": "Dodge obstacles",
+  "In der Zone tippen": "Tap in the zone",
+  "Je tiefer, desto schneller": "The lower, the faster",
+  "Du bist zur Party": "You're invited to party",
+  "eingeladen. Wähl Namen und Bär, dann tipp auf Beitreten.": "– pick a name and a bear, then tap Join.",
+  "Dein Name": "Your name",
+  "Dein Spitzname": "Your nickname",
+  "Dein Bär": "Your bear",
+  "Dein Honig": "Your honey",
+  "Mit Honig schaltest du weitere Bären frei.": "Use honey to unlock more bears.",
+  "Solo: 500 Level": "Solo: 500 levels",
+  "Party erstellen": "Create party",
+  "Neue Party erstellen": "Create new party",
+  "Beitreten": "Join",
+  "Party-Code": "Party code",
+  "Suche …": "Searching …",
+  "Verbinde …": "Connecting …",
+  "Verbindung wird vorbereitet …": "Preparing connection …",
+  "Mehrspieler läuft über Claude. Mitspieler brauchen Zugriff auf diese Seite.": "Multiplayer runs through Claude. Other players need access to this page.",
+  "Mehrspieler per Direktverbindung: Party erstellen, Link schicken, los.": "Multiplayer via direct connection: create a party, send the link, go.",
+  "Testmodus: Mehrspieler zwischen Tabs in diesem Browser.": "Test mode: multiplayer between tabs in this browser.",
+  "Mehrspieler ist hier gerade nicht verfügbar. Solo geht.": "Multiplayer isn't available here right now. Solo works.",
+  "Multiplayer ist hier gerade nicht verfügbar. Solo geht.": "Multiplayer isn't available here right now. Solo works.",
+  "Als App installieren": "Install as app",
+  "Als App installieren: in Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.": "Install as app: in Safari tap “Share”, then “Add to Home Screen”.",
+  "Bear Jump ist jetzt installiert.": "Bear Jump is now installed.",
+  "Impressum": "Legal notice",
+  "Datenschutz": "Privacy",
+  "{0} von {1} Level geschafft": "{0} of {1} levels completed",
+  "{0} Stern": "{0} star",
+  "{0} Sterne": "{0} stars",
+  "50 Welten, von {0} bis {1} Fallhöhe.": "50 worlds, drop heights from {0} to {1}.",
+  "Start": "Starter",
+  "Gewöhnlich": "Common",
+  "Selten": "Rare",
+  "Sehr selten": "Very rare",
+  "Episch": "Epic",
+  "Legendär": "Legendary",
+  "Braunbär": "Grizzly",
+  "Eisbär": "Polar",
+  "Pirat": "Pirate",
+  "König": "King",
+  "Wikinger": "Viking",
+  "Koch": "Chef",
+  "Mütze": "Beanie",
+  "Kletterer": "Climber",
+  "Imker": "Beekeeper",
+  "Skifahrer": "Skier",
+  "Zauberer": "Wizard",
+  "Taucher": "Diver",
+  "Roboter": "Robot",
+  "Goldpelz": "Goldfur",
+  "Galaxie": "Galaxy",
+  "Bären": "Bears",
+  "Schließen": "Close",
+  "Alle Bären": "All bears",
+  "Alle Bären ansehen, {0} noch gesperrt": "View all bears, {0} still locked",
+  "Alle Bären ansehen": "View all bears",
+  "Honig gibt es für neue Sterne (10 je Stern) und für Party-Runden. Je seltener ein Bär, desto mehr kann er: eigener Fallschirm, Spur beim Fallen, Landeeffekt.": "You earn honey for new stars (10 per star) and for party rounds. The rarer a bear, the more it can do: its own parachute, a trail while falling, a landing effect.",
+  "Für alle frei": "Free for everyone",
+  "Fallschirm, Spur, Landeeffekt ·": "parachute, trail, landing effect ·",
+  "Fallschirm und Spur ·": "parachute and trail ·",
+  "eigener Fallschirm ·": "own parachute ·",
+  ", gesperrt, kostet {0} Honig": ", locked, costs {0} honey",
+  "Mit eigenem Fallschirm.": "Comes with its own parachute.",
+  "Mit eigenem Fallschirm und Spur beim Fallen.": "Comes with its own parachute and a trail while falling.",
+  "Mit eigenem Fallschirm, Spur beim Fallen und Landeeffekt.": "Comes with its own parachute, a trail while falling and a landing effect.",
+  "Kostet {0} Honig. Du hast {1}, dir fehlen noch {2}.": "Costs {0} honey. You have {1}, you need {2} more.",
+  "Kostet {0} Honig. Du hast {1}.": "Costs {0} honey. You have {1}.",
+  "Zu wenig Honig": "Not enough honey",
+  "Freischalten": "Unlock",
+  "Zurück": "Back",
+  "{0} freigeschaltet!": "{0} unlocked!",
+  "+{0} Honig für diese Runde": "+{0} honey for this round",
+  "+{0} Honig für dich.": "+{0} honey for you.",
+  "Zurück zum Menü": "Back to menu",
+  "von 500 geschafft": "of 500 completed",
+  "von 1500 Sternen": "of 1500 stars",
+  "beste Reaktion": "best reaction",
+  "Level {0} spielen": "Play level {0}",
+  "Alle {0} geschafft! Level {0} spielen": "All {0} completed! Play level {0}",
+  "Testmodus: alle Level öffnen": "Test mode: unlock all levels",
+  "Testmodus an: alle Level offen (tippen zum Beenden)": "Test mode on: all levels open (tap to turn off)",
+  "Testmodus an: Alle 500 Level sind offen.": "Test mode on: all 500 levels are open.",
+  "Testmodus aus: Level müssen wieder freigespielt werden.": "Test mode off: levels have to be unlocked by playing again.",
+  "Dein Fortschritt wird in deinem Claude-Konto gespeichert.": "Your progress is saved in your Claude account.",
+  "Dein Fortschritt wird in diesem Browser gespeichert.": "Your progress is saved in this browser.",
+  "Fallhöhe {0} bis {1}": "Drop height {0} to {1}",
+  "Fallhöhe {0} bis {1}.": "Drop height {0} to {1}.",
+  "Neu:": "New:",
+  "Mit:": "With:",
+  "Ab hier fast unmöglich": "Nearly impossible from here on",
+  "Kurven und Felskanten": "bends and rock ledges",
+  "Adler": "eagles",
+  "Plattformen": "platforms",
+  "Windböen": "wind gusts",
+  "Schwebende Plattformen": "floating platforms",
+  "Heißluftballone": "hot-air balloons",
+  "Absprung hoch über der Schlucht": "jump from high above the canyon",
+  "Die Zone wandert": "the zone moves",
+  "Adler kreuzen deinen Weg": "eagles cross your path",
+  "Doppelte Felskanten": "double rock ledges",
+  "zu": "locked",
+  "gesperrt": "locked",
+  "{0} %": "{0}%",
+  "Level {0}": "Level {0}",
+  ", Bestweite {0} Prozent": ", best distance {0} percent",
+  ", {0} von 3 Sternen": ", {0} of 3 stars",
+  ", gesperrt": ", locked",
+  "Level {0} geschafft! Du bist eine Bear-Jump-Legende.": "Level {0} completed! You are a Bear Jump legend.",
+  "Level {0} geschafft!": "Level {0} completed!",
+  "Level {0} nicht geschafft": "Level {0} failed",
+  "{0} von 3 Sternen": "{0} of 3 stars",
+  "{0} % geschafft": "{0}% completed",
+  "neue Bestweite": "new best distance",
+  "Bestweite {0} %": "best distance {0}%",
+  "Deine Zeit": "Your time",
+  "Zeit abgelaufen": "Time's up",
+  "Fallschirm verpasst": "Missed the parachute",
+  "Abgestürzt": "Crashed",
+  "Zeitlimit": "Time limit",
+  "Für ★★ / ★★★": "For ★★ / ★★★",
+  "Fallhöhe": "Drop height",
+  "Reaktion": "Reaction",
+  "Fehlstart": "False start",
+  "Zusammenstöße": "Collisions",
+  "Abstürze": "Crashes",
+  "Bestzeit": "Best time",
+  "Honig": "Honey",
+  "+{0} (jetzt {1})": "+{0} (now {1})",
+  "Plattformen und Felskanten sind tödlich, und für einen zweiten Sprung reicht die Zeit in diesem Level nicht.": "Platforms and rock ledges are deadly, and in this level there isn't enough time for a second jump.",
+  "Für einen zweiten Sprung reicht die Zeit in diesem Level nicht. Du musst die Zone beim ersten Mal treffen.": "There isn't enough time for a second jump in this level. You have to hit the zone the first time.",
+  "Tipp: Zieh den Schirm tiefer in der Zone und weich Hindernissen und Felswänden früh aus.": "Tip: pull the parachute lower in the zone and dodge obstacles and rock walls early.",
+  "Für 3 Sterne: ohne Absturz und unter {0} s landen.": "For 3 stars: land without crashing and in under {0} s.",
+  "Für 3 Sterne: unter {0} s landen. Schirm später ziehen!": "For 3 stars: land in under {0} s. Pull the parachute later!",
+  "Reaktion unter 0,2 s: Formel-1-Niveau!": "Reaction under 0.2 s: Formula 1 level!",
+  "Weiter zu Level {0}": "On to level {0}",
+  "Weiter": "Next",
+  "Nochmal": "Retry",
+  "Link kopieren": "Copy link",
+  "Code kopieren": "Copy code",
+  "Einladungslink": "Invite link",
+  "Spieler": "Players",
+  "Bär wechseln": "Change bear",
+  "Runden": "Rounds",
+  "Schwierigkeit": "Difficulty",
+  "Leicht": "Easy",
+  "Mittel": "Medium",
+  "Schwer": "Hard",
+  "Extrem": "Extreme",
+  "Warte, bis der Host das Spiel startet …": "Waiting for the host to start the game …",
+  "Party verlassen": "Leave party",
+  "Nochmal spielen": "Play again",
+  "Der Host kann gleich eine neue Partie starten.": "The host can start a new game in a moment.",
+  "Party wirklich verlassen?": "Really leave the party?",
+  "Bleiben": "Stay",
+  "Verlassen": "Leave",
+  "Teile diese Seite über „Teilen“ und schick den Code dazu.": "Share this page via “Share” and send the code along.",
+  "Schick deinen Freunden den Code {0}.": "Send your friends the code {0}.",
+  "{0} von {1}": "{0} of {1}",
+  "Du": "You",
+  "{0} warten auf einen freien Platz": "{0} waiting for a free spot",
+  "Freier Platz": "Free spot",
+  "Spiel starten ({0} Spieler)": "Start game ({0} players)",
+  "Spiel starten (allein)": "Start game (solo)",
+  "Schick deinen Freunden den Link oder den Code.": "Send your friends the link or the code.",
+  "Der Host hat {0} Runden, Schwierigkeit {1} eingestellt.": "The host has set {0} rounds, difficulty {1}.",
+  "Läuft über Claude: Mitspieler müssen bei Claude angemeldet und zu dieser Seite eingeladen sein.": "Runs through Claude: other players must be signed in to Claude and invited to this page.",
+  "Direktverbindung zwischen den Geräten. Der Host muss in der Party bleiben, sonst endet sie.": "Direct connection between devices. The host has to stay in the party, otherwise it ends.",
+  "Testmodus: nur Tabs in diesem Browser.": "Test mode: only tabs in this browser.",
+  "nicht gelandet": "did not land",
+  "{0}× abgestürzt": "crashed {0}×",
+  "sauber gelandet": "clean landing",
+  "Reaktion {0} s": "Reaction {0} s",
+  "{0} P": "{0} pts",
+  "Runde {0} von {1}": "Round {0} of {1}",
+  "Nächste Runde ({0})": "Next round ({0})",
+  "Startet automatisch.": "Starts automatically.",
+  "Nächste Runde startet in {0} s.": "Next round starts in {0} s.",
+  "Endstand nach {0} Runden": "Final standings after {0} rounds",
+  "{0} Punkt": "{0} point",
+  "{0} Punkte": "{0} points",
+  "Bär": "Bear",
+  "Bär {0}": "Bear {0}",
+  "Du bist jetzt der Host.": "You are now the host.",
+  "Konnte keine Party anlegen. Versuch es nochmal.": "Couldn't create a party. Try again.",
+  "Der Party-Code hat 5 Zeichen.": "The party code has 5 characters.",
+  "Beitreten hat nicht geklappt.": "Joining didn't work.",
+  "Du hast die Party verlassen.": "You left the party.",
+  "Link kopiert. Schick ihn deinen Freunden.": "Link copied. Send it to your friends.",
+  "Code {0} kopiert.": "Code {0} copied.",
+  "Kopieren ging nicht. Der Text ist markiert, kopier ihn selbst.": "Copying didn't work. The text is selected, copy it yourself.",
+  "Die Verbindung wurde beendet.": "The connection was closed.",
+  "Die Multiplayer-Bibliothek konnte nicht geladen werden. Prüf deine Internetverbindung.": "The multiplayer library could not be loaded. Check your internet connection.",
+  "Die Verbindung zum Host ist abgebrochen.": "The connection to the host was lost.",
+  "Der Verbindungsserver antwortet nicht. Prüf deine Internetverbindung.": "The connection server isn't responding. Check your internet connection.",
+  "Keine Party mit dem Code {0} gefunden.": "No party found with the code {0}.",
+  "Verbindung fehlgeschlagen ({0}). Versuch es nochmal.": "Connection failed ({0}). Try again.",
+  "unbekannt": "unknown",
+  "Die Party gibt es nicht mehr.": "The party no longer exists.",
+  "Die Party ist voll (10 von 10).": "The party is full (10 of 10).",
+  "Level neu starten": "Restart level",
+  "Ton aus": "Sound off",
+  "Ton an": "Sound on",
+  "Beenden": "Quit",
+  "Nach links": "Move left",
+  "Nach rechts": "Move right",
+  "Runde {0}/{1}": "Round {0}/{1}",
+  "Stufe {0}": "Stage {0}",
+  "Limit {0} s": "Limit {0} s",
+  "Zuschauen": "Spectating",
+  "Bereit?": "Ready?",
+  "Fehlstart! 1 Sekunde Strafe": "False start! 1 second penalty",
+  "Strafe läuft …": "Penalty running …",
+  "Noch nicht! Warte auf die grüne Zone": "Not yet! Wait for the green zone",
+  "Zu spät!": "Too late!",
+  "Daneben! Lenk in die grüne Zone": "Missed! Steer into the green zone",
+  "Fallschirm bei {0} m": "Parachute at {0} m",
+  "Felswand berührt!": "Hit the rock wall!",
+  "Ballon! Stark gebremst": "Balloon! Slowed way down",
+  "Adler gestreift!": "Clipped an eagle!",
+  "Plattform! Zurück ins Flugzeug": "Platform! Back to the plane",
+  "Felskante! Zurück ins Flugzeug": "Rock ledge! Back to the plane",
+  "Platsch! Zurück ins Flugzeug …": "Splat! Back to the plane …",
+  "Spring nochmal!": "Jump again!",
+  "Runde läuft. Du bist ab der nächsten dabei": "Round in progress. You're in from the next one",
+  "Lichter aus = tippen": "Lights out = tap",
+  "Tippen = springen": "Tap = jump",
+  "Tippen = nochmal springen": "Tap = jump again",
+  "Autsch!": "Ouch!",
+  "Gleich kommt die Zone": "Zone coming up",
+  "Gleich kommt die Schlucht": "Canyon coming up",
+  "Mit ◀ ▶ ausweichen": "Dodge with ◀ ▶",
+  "Jetzt tippen = Fallschirm!": "Tap now = parachute!",
+  "Lenk in die grüne Zone!": "Steer into the green zone!",
+  "Zu spät …": "Too late …",
+  "Du gleitest runter …": "Gliding down …",
+  "Platsch!": "Splat!",
+  "Abgestürzt!": "Crashed!",
+  "Gelandet!": "Landed!",
+  "Gelandet! Warte auf die anderen": "Landed! Waiting for the others",
+  "FALLSCHIRM-ZONE": "PARACHUTE ZONE",
+  "ZU SPÄT": "TOO LATE",
+  "Almwiese": "Alpine Meadow",
+  "Kurvenklamm": "Winding Gorge",
+  "Tannental": "Fir Valley",
+  "Adlerhorst": "Eagle's Nest",
+  "Herbstwald": "Autumn Forest",
+  "Windiger Pass": "Windy Pass",
+  "Gletscherzunge": "Glacier Tongue",
+  "Ballonfestival": "Balloon Festival",
+  "Wolkensprung": "Cloud Leap",
+  "Mondnacht": "Moonlit Night",
+  "Morgenrot": "Dawn Glow",
+  "Regenklamm": "Rain Gorge",
+  "Irrlichttal": "Wisp Valley",
+  "Kupfercanyon": "Copper Canyon",
+  "Firnfeld": "Snowfield",
+  "Föhnsturm": "Foehn Storm",
+  "Adlerschwarm": "Eagle Swarm",
+  "Donnerkessel": "Thunder Basin",
+  "Sternenklamm": "Star Gorge",
+  "Abendglühen": "Sunset Glow",
+  "Zackengrat": "Jagged Ridge",
+  "Hochalm": "High Pasture",
+  "Eisbruch": "Icefall",
+  "Ballonrennen": "Balloon Race",
+  "Nordwand": "North Face",
+  "Sturmtief": "Storm Front",
+  "Goldener Herbst": "Golden Autumn",
+  "Passhöhe": "Summit Pass",
+  "Polarlicht": "Northern Lights",
+  "Feuerhimmel": "Fire Sky",
+  "Teufelsschlund": "Devil's Throat",
+  "Jetstream": "Jet Stream",
+  "Blankeis": "Black Ice",
+  "Greifenfels": "Griffin Rock",
+  "Wetterleuchten": "Heat Lightning",
+  "Lärchengold": "Larch Gold",
+  "Stratosphäre": "Stratosphere",
+  "Schattenklamm": "Shadow Gorge",
+  "Höllental": "Hell Valley",
+  "Orkan": "Hurricane",
+  "Nadelöhr": "Needle's Eye",
+  "Eishölle": "Ice Inferno",
+  "Wirbelsturm": "Cyclone",
+  "Adlerhölle": "Eagle Inferno",
+  "Blitzgewitter": "Lightning Storm",
+  "Schwarze Nacht": "Black Night",
+  "Dach der Welt": "Roof of the World",
+  "Letzte Kurve": "Final Bend",
+  "Albtraumschlucht": "Nightmare Canyon",
+  "Gipfelsturm": "Summit Storm"
+};
+let LANG = (() => { const ok = v => v==='de' || v==='en' ? v : ''; const nav = String((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase(); return ok(Q.get('lang')) || ok(store.get('lang')) || (nav.startsWith('de') ? 'de' : 'en'); })();
+let DEC = LANG==='en' ? '.' : ',';   // Dezimalzeichen für Zeiten und Höhen
+function T(s, ...a){ const r = LANG==='en' && Object.prototype.hasOwnProperty.call(EN, s) ? EN[s] : s; return a.length ? r.replace(/\{(\d)\}/g, (m,i) => a[i]) : r; }
+function N(n, one, many){ return T(n===1 ? one : many, n); }   // Einzahl/Mehrzahl
 
 /* SIM-START: reine Spiellogik (Level, Physik, Kollision, Bot) */
 const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
@@ -488,10 +810,9 @@ function diffOf(L){ L = clamp(L,1,LEVELS); return L >= 401 ? L : 20 + 381*Math.p
 function heightD(D){ const p = (D-1)/(LEVELS-1); return Math.round((120 + 9880*(0.25*p + 0.75*p*p))/10)*10; }
 const heightOf = L => heightD(diffOf(L));
 function firstLevel(D){ for (let L=1; L<=LEVELS; L++) if (diffOf(L) >= D) return L; return LEVELS; }
-const WORLD_NEW = {};
+const WORLD_NEW = {};   // je Welt die Liste der Neuerungen; Text und Sprache kommen erst bei der Anzeige dazu (worldNote)
 [[12,'Kurven und Felskanten'],[31,'Adler'],[35,'Plattformen'],[51,'Windböen'],[45,'Schwebende Plattformen'],[71,'Heißluftballone'],[80.01,'Absprung hoch über der Schlucht'],[121,'Die Zone wandert'],[161,'Adler kreuzen deinen Weg'],[201,'Doppelte Felskanten']]
-  .forEach(([D, txt]) => { const wi = worldOf(firstLevel(D)); WORLD_NEW[wi] = (WORLD_NEW[wi] ? WORLD_NEW[wi]+', ' : (wi ? 'Neu: ' : 'Mit: '))+txt; });
-WORLD_NEW[40] = (WORLD_NEW[40] ? WORLD_NEW[40]+' · ' : '')+'Ab hier fast unmöglich';
+  .forEach(([D, txt]) => { const wi = worldOf(firstLevel(D)); (WORLD_NEW[wi] = WORLD_NEW[wi] || []).push(txt); });
 function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 /* Stützpunkte c.kn = [Höhe, Weg-x, Wand links, Wand rechts], nach Höhe absteigend; dazwischen weich interpoliert */
 const ease = f => f*f*(3-2*f);
@@ -1002,7 +1323,7 @@ function RoomNet(room){
     async open(c){
       code=c;
       try { R = await room.join('pf-'+c.toLowerCase()); } catch(e){ R = room; }
-      offs.push(R.onPeers(ch => emit(ch.peers), () => closeCb('Die Verbindung wurde beendet.')));
+      offs.push(R.onPeers(ch => emit(ch.peers), () => closeCb(T('Die Verbindung wurde beendet.'))));
       return true;
     },
     send(s){ if (R) R.presence({pf:s}).catch(()=>{}); },
@@ -1035,7 +1356,7 @@ function loadPeerLib(){
       try { await new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); if (window.Peer) return; } catch(e){}
     }
     peerLibP = null;
-    throw new Error('Die Multiplayer-Bibliothek konnte nicht geladen werden. Prüf deine Internetverbindung.');
+    throw new Error(T('Die Multiplayer-Bibliothek konnte nicht geladen werden. Prüf deine Internetverbindung.'));
   })();
   return peerLibP;
 }
@@ -1057,7 +1378,7 @@ function PeerNet(){ /* Direktverbindung (WebRTC): der Host verteilt die Zuständ
   }
   function clientLoop(){
     const n=Date.now();
-    if (lastRx && n-lastRx>6000) return fail('Die Verbindung zum Host ist abgebrochen.');
+    if (lastRx && n-lastRx>6000) return fail(T('Die Verbindung zum Host ist abgebrochen.'));
     if (n-lastBeat>1000) dirty=true;
     if (!dirty || !conn || !conn.open) return; dirty=false; lastBeat=n;
     try{ conn.send({t:'s', s:me}); }catch(e){}
@@ -1070,16 +1391,16 @@ function PeerNet(){ /* Direktverbindung (WebRTC): der Host verteilt die Zuständ
       return new Promise((resolve, reject) => {
         let settled=false;
         const done = err => { if (settled) return; settled=true; clearTimeout(to); if (err){ shut(); reject(err); } else resolve(true); };
-        const to = setTimeout(() => done(new Error(asHost ? 'Der Verbindungsserver antwortet nicht. Prüf deine Internetverbindung.' : 'Keine Party mit dem Code '+code+' gefunden.')), 12000);
+        const to = setTimeout(() => done(new Error(asHost ? T('Der Verbindungsserver antwortet nicht. Prüf deine Internetverbindung.') : T('Keine Party mit dem Code {0} gefunden.', code))), 12000);
         peer = asHost ? new window.Peer(PEER_PFX+code, opts()) : new window.Peer(opts());
         peer.on('error', e => {
           const t = e && e.type;
           if (!settled){
             if (t==='unavailable-id') return done(new Error('taken'));
-            if (t==='peer-unavailable') return done(new Error('Keine Party mit dem Code '+code+' gefunden.'));
-            return done(new Error('Verbindung fehlgeschlagen ('+(t||'unbekannt')+'). Versuch es nochmal.'));
+            if (t==='peer-unavailable') return done(new Error(T('Keine Party mit dem Code {0} gefunden.', code)));
+            return done(new Error(T('Verbindung fehlgeschlagen ({0}). Versuch es nochmal.', t||T('unbekannt'))));
           }
-          if (!isHost && t==='peer-unavailable') fail('Die Party gibt es nicht mehr.');
+          if (!isHost && t==='peer-unavailable') fail(T('Die Party gibt es nicht mehr.'));
         });
         peer.on('disconnected', () => { if (!closed && peer) { try{ peer.reconnect(); }catch(e){} } });
         peer.on('open', () => {
@@ -1098,8 +1419,8 @@ function PeerNet(){ /* Direktverbindung (WebRTC): der Host verteilt die Zuständ
           } else {
             conn = peer.connect(PEER_PFX+code, {reliable:true, serialization:'json'});
             conn.on('open', () => { lastRx=Date.now(); done(); dirty=true; timer=setInterval(clientLoop, 50); });
-            conn.on('data', d => { if (!d) return; lastRx=Date.now(); if (d.t==='full') fail('Die Party ist voll (10 von 10).'); else if (d.t==='l' && Array.isArray(d.l)) listCb(d.l); });
-            conn.on('close', () => { if (settled) fail('Die Verbindung zum Host ist abgebrochen.'); });
+            conn.on('data', d => { if (!d) return; lastRx=Date.now(); if (d.t==='full') fail(T('Die Party ist voll (10 von 10).')); else if (d.t==='l' && Array.isArray(d.l)) listCb(d.l); });
+            conn.on('close', () => { if (settled) fail(T('Die Verbindung zum Host ist abgebrochen.')); });
             conn.on('error', () => {});
           }
         });
@@ -1206,13 +1527,13 @@ function cleanG(g){
     ph: ['lobby','run','res','final'].includes(g.ph) ? g.ph : 'lobby',
     gid: str(g.gid,8), r:int(g.r,0,99), rounds:int(g.rounds,1,10), diff:int(g.diff,0,3), seed:int(g.seed,0,2147483647), cdn:int(g.cdn,0,60),
     ingame: arr(g.ingame,MAXP).map(x=>str(x,12)).filter(Boolean), pts,
-    roster: arr(g.roster,24).filter(Array.isArray).map(a=>[str(a[0],12), str(a[1],16)||'Bär', int(a[2],0,SKMAX)]),
+    roster: arr(g.roster,24).filter(Array.isArray).map(a=>[str(a[0],12), str(a[1],16)||T('Bär'), int(a[2],0,SKMAX)]),
     last: arr(g.last,MAXP).filter(o=>o&&typeof o==='object').map(o=>({ c:str(o.c,12), t:o.t==null?null:int(o.t,0,600000), sp:int(o.sp,0,99), rx:o.rx==null?null:int(o.rx,0,60000), pl:int(o.pl,0,MAXP), add:int(o.add,0,99) }))
   };
 }
 function clean(s){
   if (!s || typeof s!=='object' || typeof s.cid!=='string') return null;
-  const o = { cid:str(s.cid,12), party:str(s.party,8), name:str(s.name,16).trim()||'Bär', skin:int(s.skin,0,SKMAX), host:!!s.host, since:num(s.since,0,1e15),
+  const o = { cid:str(s.cid,12), party:str(s.party,8), name:str(s.name,16).trim()||T('Bär'), skin:int(s.skin,0,SKMAX), host:!!s.host, since:num(s.since,0,1e15),
     r:int(s.r,0,99), st: ST.has(s.st) ? s.st : 'idle', x:num(s.x,0,FW), y:num(s.y,0,12000), vx:num(s.vx,-90,90), vy:num(s.vy,-60,400), stun:!!s.stun, res:cleanRes(s.res), g:null };
   if (o.host) o.g = cleanG(s.g);
   return o;
@@ -1267,7 +1588,7 @@ function becomeHost(now){
   me.host = true;
   if (lastHostG){ G = JSON.parse(JSON.stringify(lastHostG)); if (G.ph==='run'){ HP.t0=now; HP.doneAt=0; } if (G.ph==='res'){ HP.next=now+6000; } }
   else G = newG();
-  toast('Du bist jetzt der Host.');
+  toast(T('Du bist jetzt der Host.'));
   pushState(true);
 }
 function newG(){ return { ph:'lobby', gid:'', r:0, rounds:+(store.get('rounds')||5)||5, diff:int(store.get('diff')||1,0,3), seed:0, cdn:0, ingame:[], pts:{}, roster:[], last:[] }; }
@@ -1350,21 +1671,21 @@ function tap(){
   if (screen!=='game' || !RS || RS.spectate || RS.done) return;
   const now = performance.now();
   if (me.st==='cliff' || me.st==='cliff2'){
-    if (now < RS.go){ if (!RS.fs){ RS.fs=true; RS.fsUntil=RS.go+1000; flash('Fehlstart! 1 Sekunde Strafe','bad',2200); bigMsg('Fehlstart','small bad',1500); SFX.bad(); vibrate(80); } return; }
-    if (now < RS.fsUntil){ flash('Strafe läuft …','bad',600); SFX.nope(); return; }
+    if (now < RS.go){ if (!RS.fs){ RS.fs=true; RS.fsUntil=RS.go+1000; flash(T('Fehlstart! 1 Sekunde Strafe'),'bad',2200); bigMsg(T('Fehlstart'),'small bad',1500); SFX.bad(); vibrate(80); } return; }
+    if (now < RS.fsUntil){ flash(T('Strafe läuft …'),'bad',600); SFX.nope(); return; }
     me.st='fall'; me.vy=-7; me.vx=0; SFX.jump();
     if (RS.rx==null){
       RS.rx = Math.round(now-RS.go);
-      if (!RS.fs){ const r = RS.rx/1000; bigMsg('Reaktion '+fmt3(RS.rx)+' s', 'small '+(r<0.25?'good':''), 1400); }
+      if (!RS.fs){ const r = RS.rx/1000; bigMsg(T('Reaktion {0} s', fmt3(RS.rx)), 'small '+(r<0.25?'good':''), 1400); }
     }
     RS.flashUntil=0;
   } else if (me.st==='fall'){
     const c = RS.c;
-    if (me.y > c.zt){ flash('Noch nicht! Warte auf die grüne Zone','',700); SFX.nope(); return; }
-    if (me.y < c.zb){ flash('Zu spät!','bad',700); return; }
-    if (!inZone(c, me.x, me.y, tGo(now))){ flash('Daneben! Lenk in die grüne Zone','bad',800); SFX.nope(); return; }
+    if (me.y > c.zt){ flash(T('Noch nicht! Warte auf die grüne Zone'),'',700); SFX.nope(); return; }
+    if (me.y < c.zb){ flash(T('Zu spät!'),'bad',700); return; }
+    if (!inZone(c, me.x, me.y, tGo(now))){ flash(T('Daneben! Lenk in die grüne Zone'),'bad',800); SFX.nope(); return; }
     me.st='chute'; SFX.chute(); vibrate(30);
-    flash('Fallschirm bei '+Math.round(me.y)+' m','good',1500);
+    flash(T('Fallschirm bei {0} m', Math.round(me.y)),'good',1500);
   } else return;
   pushState(true);
 }
@@ -1377,7 +1698,7 @@ function step(dt, now){
     if (now - RS.go > lim){
       me.st = me.st==='fall'||me.st==='chute' ? me.st : 'out';
       me.res = {k:RS.key, t:null, sp:RS.splats, rx:RS.rx};
-      flash(mode==='level' ? 'Zeit abgelaufen' : 'Zeit abgelaufen','bad',3000);
+      flash(T('Zeit abgelaufen'),'bad',3000);
       pushState(true);
       if (mode==='level') endLevel(false, 'time');
       return;
@@ -1395,13 +1716,13 @@ function step(dt, now){
     const dir = BOT ? botDir(me, c, (t-RS.go)/1000) : dirInput();
     const ev = physStep(me, c, h, (t-RS.go)/1000, dir);
     if (me.y < RS.low) RS.low = me.y;
-    if (ev==='bump'){ SFX.bump(); vibrate(40); flash(!lastHit ? 'Felswand berührt!' : lastHit.k==='ball' ? 'Ballon! Stark gebremst' : 'Adler gestreift!','bad',800); puff(me.x, me.y+PH*0.5, '#ffffff', lastHit && lastHit.k==='gull' ? 5 : 10); }
+    if (ev==='bump'){ SFX.bump(); vibrate(40); flash(T(!lastHit ? 'Felswand berührt!' : lastHit.k==='ball' ? 'Ballon! Stark gebremst' : 'Adler gestreift!'),'bad',800); puff(me.x, me.y+PH*0.5, '#ffffff', lastHit && lastHit.k==='gull' ? 5 : 10); }
     else if (ev==='crash'){
       me.st='crash'; me.vx=0; me.vy=0; me.y = lastHit.a + lastHit.th; RS.splats++; RS.splatAt=t; RS.crashes = (RS.crashes||0)+1;
-      puff(me.x, me.y, SKINS[me.skin].c, 22); SFX.splat(); vibrate([60,40,90]); flash(lastHit.k==='plat' ? 'Plattform! Zurück ins Flugzeug' : 'Felskante! Zurück ins Flugzeug','bad',1300); pushState(true);
+      puff(me.x, me.y, SKINS[me.skin].c, 22); SFX.splat(); vibrate([60,40,90]); flash(T(lastHit.k==='plat' ? 'Plattform! Zurück ins Flugzeug' : 'Felskante! Zurück ins Flugzeug'),'bad',1300); pushState(true);
       if (mode==='level' && (t-RS.go)/1000 + 1.3 + c.ideal - 0.2 > c.limit) endLevel(false, 'crash');   // für einen zweiten Sprung reicht die Zeit nicht
       break; }
-    else if (ev==='splat'){ me.st='splat'; me.vx=0; me.vy=0; RS.splats++; RS.splatAt=t; puff(me.x, 0, SKINS[me.skin].c, 26); SFX.splat(); vibrate([60,40,90]); flash('Platsch! Zurück ins Flugzeug …','bad',1300); RS.botMiss=false; pushState(true);
+    else if (ev==='splat'){ me.st='splat'; me.vx=0; me.vy=0; RS.splats++; RS.splatAt=t; puff(me.x, 0, SKINS[me.skin].c, 26); SFX.splat(); vibrate([60,40,90]); flash(T('Platsch! Zurück ins Flugzeug …'),'bad',1300); RS.botMiss=false; pushState(true);
       if (mode==='level' && (t-RS.go)/1000 + 1.3 + c.ideal - 0.2 > c.limit) endLevel(false, 'splat');   // für einen zweiten Sprung reicht die Zeit nicht
       break; }
     else if (ev==='land'){
@@ -1412,7 +1733,7 @@ function step(dt, now){
       break;
     }
   }
-  if ((me.st==='splat' || me.st==='crash') && now-RS.splatAt > 1300){ me.st='cliff2'; resetBody(RS.x0); RS.fsUntil=0; cam.swoop=true; flash('Spring nochmal!','',1200); pushState(true); }
+  if ((me.st==='splat' || me.st==='crash') && now-RS.splatAt > 1300){ me.st='cliff2'; resetBody(RS.x0); RS.fsUntil=0; cam.swoop=true; flash(T('Spring nochmal!'),'',1200); pushState(true); }
 }
 function endLevel(ok, why){
   const rs = RS; rs.done = true;
@@ -1459,7 +1780,7 @@ function nameOf(g, cid){
   if (cid===me.cid) return [me.name, me.skin];
   const p = remotes.get(cid); if (p) return [p.s.name, p.s.skin];
   const r = g && g.roster.find(a=>a[0]===cid); if (r) return [r[1], r[2]];
-  return rosterCache.get(cid) || ['Bär', 0];
+  return rosterCache.get(cid) || [T('Bär'), 0];
 }
 function li(parts){ const el=document.createElement('li'); parts.forEach(p=>el.appendChild(p)); return el; }
 function node(tag, cls, txt){ const el=document.createElement(tag); if (cls) el.className=cls; if (txt!=null) el.textContent=txt; return el; }
@@ -1472,33 +1793,33 @@ function renderLobby(force){
   if (!force && sig===lobbySig) return; lobbySig = sig;
   setT($('lCode'), me.party);
   const link = partyLink(me.party);
-  $('lLink').value = link || (net && net.kind==='room' ? 'Teile diese Seite über „Teilen“ und schick den Code dazu.' : 'Schick deinen Freunden den Code '+me.party+'.');
+  $('lLink').value = link || (net && net.kind==='room' ? T('Teile diese Seite über „Teilen“ und schick den Code dazu.') : T('Schick deinen Freunden den Code {0}.', me.party));
   $('bCopyLink').disabled = !link;
-  setT($('lCount'), Math.min(ps.length,MAXP)+' von '+MAXP);
+  setT($('lCount'), T('{0} von {1}', Math.min(ps.length,MAXP), MAXP));
   const ol = $('lPlayers'); ol.textContent='';
   ps.slice(0,MAXP).forEach(p => {
     const nm = node('div','nm', p.name);
     if (p===HS || (p===me && me.host)) nm.appendChild(node('span','badge','Host'));
-    if (p===me) nm.appendChild(node('span','badge me','Du'));
-    ol.appendChild(li([img(p.skin), nm, node('span','meta', SKINS[p.skin].n)]));
+    if (p===me) nm.appendChild(node('span','badge me',T('Du')));
+    ol.appendChild(li([img(p.skin), nm, node('span','meta', T(SKINS[p.skin].n))]));
   });
-  if (ps.length > MAXP){ const e=li([node('div','', (ps.length-MAXP)+' warten auf einen freien Platz')]); e.className='empty'; ol.appendChild(e); }
-  for (let i=ps.length; i<Math.min(MAXP, Math.max(ps.length+1, 4)); i++){ const e=li([node('div','', 'Freier Platz')]); e.className='empty'; ol.appendChild(e); }
+  if (ps.length > MAXP){ const e=li([node('div','', T('{0} warten auf einen freien Platz', ps.length-MAXP))]); e.className='empty'; ol.appendChild(e); }
+  for (let i=ps.length; i<Math.min(MAXP, Math.max(ps.length+1, 4)); i++){ const e=li([node('div','', T('Freier Platz'))]); e.className='empty'; ol.appendChild(e); }
   $('hostBox').hidden = !me.host; $('bStart').hidden = !me.host; $('waitHost').hidden = me.host;
-  setT($('bStart'), ps.length>1 ? 'Spiel starten ('+Math.min(ps.length,MAXP)+' Spieler)' : 'Spiel starten (allein)');
+  setT($('bStart'), ps.length>1 ? T('Spiel starten ({0} Spieler)', Math.min(ps.length,MAXP)) : T('Spiel starten (allein)'));
   for (const b of $('segRounds').children) b.classList.toggle('sel', +b.dataset.r===HG.rounds);
   for (const b of $('segDiff').children) b.classList.toggle('sel', +b.dataset.d===HG.diff);
-  const dn = (DIFF[HG.diff]||DIFF[1]).n;
+  const dn = T((DIFF[HG.diff]||DIFF[1]).n);
   const dz = DIFF[HG.diff] || DIFF[1], hA = fmtH(heightOf(clamp(dz.base,1,LEVELS))), hB = fmtH(heightOf(clamp(dz.base+(HG.rounds-1)*dz.step,1,LEVELS)));
-  setT($('lSub'), (me.host ? 'Schick deinen Freunden den Link oder den Code. ' : 'Der Host hat '+HG.rounds+' Runden, Schwierigkeit '+dn+' eingestellt. ')+'Fallhöhe '+hA+' bis '+hB+'.');
+  setT($('lSub'), (me.host ? T('Schick deinen Freunden den Link oder den Code.') : T('Der Host hat {0} Runden, Schwierigkeit {1} eingestellt.', HG.rounds, dn))+' '+T('Fallhöhe {0} bis {1}.', hA, hB));
   setT($('lNet'), netNote());
   renderPick($('pick2'));
 }
 function netNote(){
   if (!net) return '';
-  if (net.kind==='room') return 'Läuft über Claude: Mitspieler müssen bei Claude angemeldet und zu dieser Seite eingeladen sein.';
-  if (net.kind==='peer') return 'Direktverbindung zwischen den Geräten. Der Host muss in der Party bleiben, sonst endet sie.';
-  if (net.kind==='local') return 'Testmodus: nur Tabs in diesem Browser.';
+  if (net.kind==='room') return T('Läuft über Claude: Mitspieler müssen bei Claude angemeldet und zu dieser Seite eingeladen sein.');
+  if (net.kind==='peer') return T('Direktverbindung zwischen den Geräten. Der Host muss in der Party bleiben, sonst endet sie.');
+  if (net.kind==='local') return T('Testmodus: nur Tabs in diesem Browser.');
   return '';
 }
 function partyLink(code){
@@ -1510,30 +1831,30 @@ function partyLink(code){
 function resultRow(g, r, total, place){
   const [n,k] = nameOf(g, r.c);
   const nm = node('div','nm', n);
-  const meta = r.t==null ? 'nicht gelandet' : (r.sp ? r.sp+'× abgestürzt' : 'sauber gelandet') + (r.rx!=null ? ' · Reaktion '+fmt3(r.rx)+' s' : '');
+  const meta = r.t==null ? T('nicht gelandet') : (r.sp ? T('{0}× abgestürzt', r.sp) : T('sauber gelandet')) + (r.rx!=null ? ' · '+T('Reaktion {0} s', fmt3(r.rx)) : '');
   const wrap = node('div'); wrap.appendChild(nm); wrap.appendChild(node('div','meta', meta));
   const sc = node('div','sc', r.t==null ? '–' : fmt(r.t)+' s');
-  sc.appendChild(node('small', '', '+'+r.add+' · '+total+' P'));
+  sc.appendChild(node('small', '', '+'+r.add+' · '+T('{0} P', total)));
   const el = li([node('div','pl', place ? String(place) : '–'), img(k), wrap, sc]);
   if (r.c===me.cid) el.classList.add('mine');
   return el;
 }
 function renderResults(g){
-  setT($('rTitle'), 'Runde '+g.r+' von '+g.rounds);
+  setT($('rTitle'), T('Runde {0} von {1}', g.r, g.rounds));
   const ol=$('rList'); ol.textContent='';
   g.last.forEach(r => ol.appendChild(resultRow(g, r, g.pts[r.c]||0, r.pl)));
   $('bNext').hidden = !me.host;
-  setT($('bNext'), 'Nächste Runde ('+g.cdn+')');
-  setT($('rWait'), (lastHoney && honeyKey===g.gid+':'+g.r ? '+'+lastHoney+' Honig für dich. ' : '')+(me.host ? 'Startet automatisch.' : 'Nächste Runde startet in '+g.cdn+' s.'));
+  setT($('bNext'), T('Nächste Runde ({0})', g.cdn));
+  setT($('rWait'), (lastHoney && honeyKey===g.gid+':'+g.r ? T('+{0} Honig für dich.', lastHoney)+' ' : '')+(me.host ? T('Startet automatisch.') : T('Nächste Runde startet in {0} s.', g.cdn)));
 }
 function renderFinal(g){
   const ids = new Set([...Object.keys(g.pts), ...g.roster.map(a=>a[0])]);
   const rank = [...ids].map(c => ({c, p:g.pts[c]||0})).sort((a,b)=>b.p-a.p);
-  setT($('fTitle'), 'Endstand nach '+g.rounds+' Runden');
+  setT($('fTitle'), T('Endstand nach {0} Runden', g.rounds));
   const pod=$('podium'); pod.textContent='';
   const ol=$('fList'); ol.textContent='';
-  [1,0,2].forEach(i => { const r=rank[i]; const d=node('div','pod p'+(i+1)); if (r){ const [n,k]=nameOf(g,r.c); d.appendChild(img(k)); d.appendChild(node('div','nm',n)); d.appendChild(node('div','pts', r.p+' Punkte')); d.appendChild(node('div','blk', String(i+1))); } pod.appendChild(d); });
-  rank.slice(3).forEach((r,i) => { const [n,k]=nameOf(g,r.c); const el=li([node('div','pl',String(i+4)), img(k), node('div','nm',n), node('div','sc', r.p+' P')]); if (r.c===me.cid) el.classList.add('mine'); ol.appendChild(el); });
+  [1,0,2].forEach(i => { const r=rank[i]; const d=node('div','pod p'+(i+1)); if (r){ const [n,k]=nameOf(g,r.c); d.appendChild(img(k)); d.appendChild(node('div','nm',n)); d.appendChild(node('div','pts', N(r.p, '{0} Punkt', '{0} Punkte'))); d.appendChild(node('div','blk', String(i+1))); } pod.appendChild(d); });
+  rank.slice(3).forEach((r,i) => { const [n,k]=nameOf(g,r.c); const el=li([node('div','pl',String(i+4)), img(k), node('div','nm',n), node('div','sc', T('{0} P', r.p))]); if (r.c===me.cid) el.classList.add('mine'); ol.appendChild(el); });
   $('bAgain').hidden = !me.host;
   $('fWait').hidden = me.host;
 }
@@ -1542,7 +1863,7 @@ function skinTile(i){
   const s = SKINS[i], R = RAR[s.r];
   const b = document.createElement('button'); b.type='button'; b.className='pk'; b.dataset.k = i; b.setAttribute('role','radio');
   b.style.setProperty('--sel', s.c); if (s.r) b.style.setProperty('--rar', R.c);
-  b.appendChild(img(i)); b.appendChild(node('span','pn',s.n));
+  b.appendChild(img(i)); b.appendChild(node('span','pn',T(s.n)));
   const pc = node('span','pc'); pc.appendChild(node('i','jar')); pc.appendChild(document.createTextNode(String(R.cost))); b.appendChild(pc);
   b.addEventListener('click', () => { SFX.init(); if (PROG.has(i)) selectSkin(i); else openSkinDlg(i); });
   return b;
@@ -1551,7 +1872,7 @@ function markTiles(box){
   box.querySelectorAll('.pk[data-k]').forEach(b => {
     const i = +b.dataset.k, s = SKINS[i], has = PROG.has(i);
     b.classList.toggle('sel', i===me.skin); b.classList.toggle('lock', !has); b.setAttribute('aria-checked', i===me.skin ? 'true':'false');
-    b.setAttribute('aria-label', s.n+(s.r ? ', '+RAR[s.r].n : '')+(has ? '' : ', gesperrt, kostet '+RAR[s.r].cost+' Honig'));
+    b.setAttribute('aria-label', T(s.n)+(s.r ? ', '+T(RAR[s.r].n) : '')+(has ? '' : T(', gesperrt, kostet {0} Honig', RAR[s.r].cost)));
   });
 }
 /* Kompakte Auswahl (Menü, Lobby): nur die freigeschalteten Bären, dazu eine Kachel, die alle Bären zeigt */
@@ -1561,13 +1882,13 @@ function renderPick(box){
     box._sig = sig; box.textContent = '';
     own.forEach(i => box.appendChild(skinTile(i)));
     const rest = SKINS.length - own.length, m = document.createElement('button'); m.type='button'; m.className='pk more';
-    m.appendChild(node('b','', rest ? '+'+rest : String(SKINS.length))); m.appendChild(node('span','pn','Alle Bären'));
-    m.setAttribute('aria-label', rest ? 'Alle Bären ansehen, '+rest+' noch gesperrt' : 'Alle Bären ansehen');
+    m.appendChild(node('b','', rest ? '+'+rest : String(SKINS.length))); m.appendChild(node('span','pn',T('Alle Bären')));
+    m.setAttribute('aria-label', rest ? T('Alle Bären ansehen, {0} noch gesperrt', rest) : T('Alle Bären ansehen'));
     m.addEventListener('click', () => { SFX.init(); openBears(); });
     box.appendChild(m);
   }
   markTiles(box);
-  if (box.id==='pick') setT($('pickName'), SKINS[me.skin].n);
+  if (box.id==='pick') setT($('pickName'), T(SKINS[me.skin].n));
 }
 /* Fenster „Bären“: alle Bären nach Seltenheit, mit Preis je Stufe */
 function renderBears(){
@@ -1576,9 +1897,9 @@ function renderBears(){
     box._built = true;
     RAR.forEach((R, r) => {
       const ids = PICK_ORDER.filter(i => SKINS[i].r === r); if (!ids.length) return;
-      const h = node('div','rhead'); h.style.setProperty('--rar', R.c); h.appendChild(node('b','', r ? R.n : 'Für alle frei'));
-      if (r){ const pr = node('span',''); pr.appendChild(node('small','', r>=5 ? 'Fallschirm, Spur, Landeeffekt ·' : r===4 ? 'Fallschirm und Spur ·' : r===3 ? 'eigener Fallschirm ·' : '')); pr.appendChild(node('i','jar')); pr.appendChild(document.createTextNode(String(R.cost))); h.appendChild(pr); }
-      const g = node('div','pick'); g.setAttribute('role','radiogroup'); g.setAttribute('aria-label', R.n);
+      const h = node('div','rhead'); h.style.setProperty('--rar', R.c); h.appendChild(node('b','', T(r ? R.n : 'Für alle frei')));
+      if (r){ const pr = node('span',''); pr.appendChild(node('small','', r>=5 ? T('Fallschirm, Spur, Landeeffekt ·') : r===4 ? T('Fallschirm und Spur ·') : r===3 ? T('eigener Fallschirm ·') : '')); pr.appendChild(node('i','jar')); pr.appendChild(document.createTextNode(String(R.cost))); h.appendChild(pr); }
+      const g = node('div','pick'); g.setAttribute('role','radiogroup'); g.setAttribute('aria-label', T(R.n));
       ids.forEach(i => g.appendChild(skinTile(i)));
       box.appendChild(h); box.appendChild(g);
     });
@@ -1601,11 +1922,11 @@ let dlgSkin = -1;
 function openSkinDlg(i){
   const s = SKINS[i], R = RAR[s.r], have = PROG.honey(), miss = R.cost - have;
   dlgSkin = i;
-  $('sdImg').src = preview(i); setT($('sdName'), s.n);
-  const rb = $('sdRar'); setT(rb, R.n); rb.style.setProperty('--rar', R.c);
-  const extra = [s.ch ? 'eigenem Fallschirm' : '', s.tr ? 'Spur beim Fallen' : '', s.r >= 5 ? 'Landeeffekt' : ''].filter(Boolean);
-  setT($('sdTxt'), (extra.length ? 'Mit '+extra.join(extra.length > 2 ? ', ' : ' und ').replace(/, ([^,]*)$/, ' und $1')+'. ' : '')+'Kostet '+R.cost+' Honig. Du hast '+have+(miss > 0 ? ', dir fehlen noch '+miss+'.' : '.'));
-  const y = $('sdYes'); y.disabled = miss > 0; setT(y, miss > 0 ? 'Zu wenig Honig' : 'Freischalten');
+  $('sdImg').src = preview(i); setT($('sdName'), T(s.n));
+  const rb = $('sdRar'); setT(rb, T(R.n)); rb.style.setProperty('--rar', R.c);
+  const extra = s.r >= 5 ? T('Mit eigenem Fallschirm, Spur beim Fallen und Landeeffekt.') : s.tr ? T('Mit eigenem Fallschirm und Spur beim Fallen.') : s.ch ? T('Mit eigenem Fallschirm.') : '';
+  setT($('sdTxt'), (extra ? extra+' ' : '')+(miss > 0 ? T('Kostet {0} Honig. Du hast {1}, dir fehlen noch {2}.', R.cost, have, miss) : T('Kostet {0} Honig. Du hast {1}.', R.cost, have)));
+  const y = $('sdYes'); y.disabled = miss > 0; setT(y, T(miss > 0 ? 'Zu wenig Honig' : 'Freischalten'));
   $('skinDlg').classList.add('on'); (miss > 0 ? $('sdNo') : y).focus();
 }
 function closeSkinDlg(){ $('skinDlg').classList.remove('on'); dlgSkin = -1; }
@@ -1618,13 +1939,19 @@ function partyHoney(g){
   const r = g.last.find(x => x.c===me.cid);
   if (!r || !r.add || g.last.length < 2) return;
   lastHoney = r.add*HONEY_PARTY; PROG.addParty(lastHoney); honeyUI();
-  toast('+'+lastHoney+' Honig für diese Runde');
+  toast(T('+{0} Honig für diese Runde', lastHoney));
 }
 /* --- Solo-Screens --- */
 function starTxt(n){ return '★'.repeat(n) + '☆'.repeat(3-n); }
 function refreshSoloInfo(){
   const d = PROG.done();
-  $('soloInfo').textContent = d ? d+' von '+LEVELS+' Level geschafft · '+PROG.total()+' Sterne' : '50 Welten, von '+fmtH(heightOf(1))+' bis '+fmtH(heightOf(LEVELS))+' Fallhöhe.';
+  $('soloInfo').textContent = d ? T('{0} von {1} Level geschafft', d, LEVELS)+' · '+N(PROG.total(), '{0} Stern', '{0} Sterne') : T('50 Welten, von {0} bis {1} Fallhöhe.', fmtH(heightOf(1)), fmtH(heightOf(LEVELS)));
+}
+/* Was in einer Welt neu dazukommt, in der gewählten Sprache */
+function worldNote(wi){
+  const l = WORLD_NEW[wi]; let t = l ? T(wi ? 'Neu:' : 'Mit:')+' '+l.map(x => T(x)).join(', ') : '';
+  if (wi===40) t += (t ? ' · ' : '')+T('Ab hier fast unmöglich');
+  return t ? t+' · ' : '';
 }
 function renderLevels(){
   const box = $('worlds');
@@ -1633,8 +1960,8 @@ function renderLevels(){
     WORLD_DEFS.forEach((wd, wi) => {
       const sec = document.createElement('details'); sec.className = 'world'; sec.dataset.w = wi;
       const sum = document.createElement('summary');
-      sum.appendChild(node('h3','', (wi+1)+'. '+wd[0])); sum.appendChild(node('span','wst',''));
-      sum.appendChild(node('span','wd', (WORLD_NEW[wi] ? WORLD_NEW[wi]+' · ' : '')+'Fallhöhe '+fmtH(heightOf(wi*10+1))+' bis '+fmtH(heightOf(wi*10+10))));
+      sum.appendChild(node('h3','', (wi+1)+'. '+T(wd[0]))); sum.appendChild(node('span','wst',''));
+      sum.appendChild(node('span','wd', worldNote(wi)+T('Fallhöhe {0} bis {1}', fmtH(heightOf(wi*10+1)), fmtH(heightOf(wi*10+10)))));
       sec.appendChild(sum);
       const grid = node('div','lvgrid');
       for (let n=wi*10+1; n<=wi*10+10; n++){
@@ -1652,22 +1979,22 @@ function renderLevels(){
     b.disabled = !open; b.className = 'lvb' + (st ? ' done' : '') + (n===nx && !st ? ' next' : '');
     const sm = b.lastChild; sm.textContent = '';
     const far = open && !st ? PROG.far(n) : 0; b.classList.toggle('far', far > 0);
-    if (far) sm.textContent = far+' %';
+    if (far) sm.textContent = T('{0} %', far);
     else if (open){ const on = node('i','', '★'.repeat(st)); sm.appendChild(on); sm.appendChild(document.createTextNode('★'.repeat(3-st))); }
-    else sm.textContent = 'zu';
-    b.setAttribute('aria-label', 'Level '+n+(far ? ', Bestweite '+far+' Prozent' : open ? ', '+st+' von 3 Sternen' : ', gesperrt'));
+    else sm.textContent = T('zu');
+    b.setAttribute('aria-label', T('Level {0}', n)+(far ? T(', Bestweite {0} Prozent', far) : open ? T(', {0} von 3 Sternen', st) : T(', gesperrt')));
   });
   box.querySelectorAll('details.world').forEach(sec => {
     const wi = +sec.dataset.w; let st = 0; for (let n=wi*10+1; n<=wi*10+10; n++) st += PROG.stars(n);
     const el = sec.querySelector('.wst'); el.textContent = '';
     if (PROG.open(wi*10+1)){ el.appendChild(node('i','','★')); el.appendChild(document.createTextNode(' '+st+'/30')); sec.classList.remove('locked'); }
-    else { el.textContent = 'gesperrt'; sec.classList.add('locked'); }
+    else { el.textContent = T('gesperrt'); sec.classList.add('locked'); }
   });
   setT($('stDone'), String(PROG.done())); setT($('stStars'), String(PROG.total()));
   setT($('stRx'), PROG.rx ? fmt3(PROG.rx)+' s' : '–'); honeyUI();
-  setT($('bLvGo'), PROG.done()>=LEVELS ? 'Alle '+LEVELS+' geschafft! Level '+LEVELS+' spielen' : 'Level '+nx+' spielen');
-  setT($('progNote'), PROG.ref ? 'Dein Fortschritt wird in deinem Claude-Konto gespeichert.' : 'Dein Fortschritt wird in diesem Browser gespeichert.');
-  { const ub = $('bUnlock'); setT(ub, PROG.all ? 'Testmodus an: alle Level offen (tippen zum Beenden)' : 'Testmodus: alle Level öffnen'); ub.setAttribute('aria-pressed', PROG.all ? 'true' : 'false'); ub.className = PROG.all ? 'btn navy' : 'btn'; }
+  setT($('bLvGo'), PROG.done()>=LEVELS ? T('Alle {0} geschafft! Level {0} spielen', LEVELS) : T('Level {0} spielen', nx));
+  setT($('progNote'), T(PROG.ref ? 'Dein Fortschritt wird in deinem Claude-Konto gespeichert.' : 'Dein Fortschritt wird in diesem Browser gespeichert.'));
+  { const ub = $('bUnlock'); setT(ub, T(PROG.all ? 'Testmodus an: alle Level offen (tippen zum Beenden)' : 'Testmodus: alle Level öffnen')); ub.setAttribute('aria-pressed', PROG.all ? 'true' : 'false'); ub.className = PROG.all ? 'btn navy' : 'btn'; }
 }
 function openLevels(scroll){
   const from = mode==='level' ? LV : 0;
@@ -1681,30 +2008,30 @@ function openLevels(scroll){
 function showLevelResult(r){
   show('lres');
   const c = r.c;
-  setT($('lrTitle'), r.ok ? (LV===LEVELS ? 'Level '+LEVELS+' geschafft! Du bist eine Bear-Jump-Legende.' : 'Level '+LV+' geschafft!') : 'Level '+LV+' nicht geschafft');
-  const ss = $('lrStars'); [...ss.children].forEach((s,i) => s.classList.toggle('on', i < r.stars)); ss.setAttribute('aria-label', r.stars+' von 3 Sternen');
+  setT($('lrTitle'), r.ok ? (LV===LEVELS ? T('Level {0} geschafft! Du bist eine Bear-Jump-Legende.', LEVELS) : T('Level {0} geschafft!', LV)) : T('Level {0} nicht geschafft', LV));
+  const ss = $('lrStars'); [...ss.children].forEach((s,i) => s.classList.toggle('on', i < r.stars)); ss.setAttribute('aria-label', T('{0} von 3 Sternen', r.stars));
   { const pb = $('lrProg'); pb.hidden = r.ok;
     if (!r.ok){ const best = Math.max(r.pct, r.farBefore), em = pb.children[1];
       pb.children[0].style.width = r.pct+'%'; em.style.left = r.farBefore+'%'; em.style.display = r.farBefore > r.pct ? '' : 'none';
-      pb.children[2].textContent = r.pct+' % geschafft'+(r.pct > r.farBefore && r.farBefore ? ' · neue Bestweite' : best > r.pct ? ' · Bestweite '+best+' %' : ''); } }
+      pb.children[2].textContent = T('{0} % geschafft', r.pct)+(r.pct > r.farBefore && r.farBefore ? ' · '+T('neue Bestweite') : best > r.pct ? ' · '+T('Bestweite {0} %', best) : ''); } }
   const kv = $('lrKv'); kv.textContent = '';
-  const add = (k,v) => { kv.appendChild(node('dt','',k)); kv.appendChild(node('dd','',v)); };
-  add('Deine Zeit', r.t!=null ? fmt(r.t)+' s' : (r.why==='time' ? 'Zeit abgelaufen' : r.why==='splat' ? 'Fallschirm verpasst' : r.why==='crash' ? 'Abgestürzt' : '–'));
+  const add = (k,v) => { kv.appendChild(node('dt','',T(k))); kv.appendChild(node('dd','',v)); };
+  add('Deine Zeit', r.t!=null ? fmt(r.t)+' s' : T(r.why==='time' ? 'Zeit abgelaufen' : r.why==='splat' ? 'Fallschirm verpasst' : r.why==='crash' ? 'Abgestürzt' : '–'));
   add('Zeitlimit', fmt(c.limit*1000)+' s');
   add('Für ★★ / ★★★', fmt(c.s2*1000)+' s / '+fmt(c.s3*1000)+' s');
   add('Fallhöhe', fmtH(c.H));
-  add('Reaktion', r.fs ? 'Fehlstart' : (r.rx!=null ? fmt3(r.rx)+' s' : '–'));
+  add('Reaktion', r.fs ? T('Fehlstart') : (r.rx!=null ? fmt3(r.rx)+' s' : '–'));
   add('Zusammenstöße', String(r.bumps));
   add('Abstürze', String(r.splats));
   const best = PROG.best(LV); if (best) add('Bestzeit', fmt(best)+' s');
-  if (r.honey) add('Honig', '+'+r.honey+' (jetzt '+PROG.honey()+')');
+  if (r.honey) add('Honig', T('+{0} (jetzt {1})', r.honey, PROG.honey()));
   let tip = '';
-  if (!r.ok) tip = r.why==='crash' ? 'Plattformen und Felskanten sind tödlich, und für einen zweiten Sprung reicht die Zeit in diesem Level nicht.' : r.why==='splat' ? 'Für einen zweiten Sprung reicht die Zeit in diesem Level nicht. Du musst die Zone beim ersten Mal treffen.' : 'Tipp: Zieh den Schirm tiefer in der Zone und weich Hindernissen und Felswänden früh aus.';
-  else if (r.stars < 3) tip = r.splats ? 'Für 3 Sterne: ohne Absturz und unter '+fmt(c.s3*1000)+' s landen.' : 'Für 3 Sterne: unter '+fmt(c.s3*1000)+' s landen. Schirm später ziehen!';
-  else if (r.rx!=null && r.rx < 200) tip = 'Reaktion unter 0,2 s: Formel-1-Niveau!';
+  if (!r.ok) tip = T(r.why==='crash' ? 'Plattformen und Felskanten sind tödlich, und für einen zweiten Sprung reicht die Zeit in diesem Level nicht.' : r.why==='splat' ? 'Für einen zweiten Sprung reicht die Zeit in diesem Level nicht. Du musst die Zone beim ersten Mal treffen.' : 'Tipp: Zieh den Schirm tiefer in der Zone und weich Hindernissen und Felswänden früh aus.');
+  else if (r.stars < 3) tip = r.splats ? T('Für 3 Sterne: ohne Absturz und unter {0} s landen.', fmt(c.s3*1000)) : T('Für 3 Sterne: unter {0} s landen. Schirm später ziehen!', fmt(c.s3*1000));
+  else if (r.rx!=null && r.rx < 200) tip = T('Reaktion unter 0,2 s: Formel-1-Niveau!');
   $('lrTip').hidden = !tip; setT($('lrTip'), tip);
   const nb = $('bLrNext');
-  if (r.ok && LV < LEVELS){ nb.hidden=false; setT(nb, 'Weiter zu Level '+(LV+1)); nb.className='btn primary big'; $('bLrRetry').className='btn'; }
+  if (r.ok && LV < LEVELS){ nb.hidden=false; setT(nb, T('Weiter zu Level {0}', LV+1)); nb.className='btn primary big'; $('bLrRetry').className='btn'; }
   else { nb.hidden = true; $('bLrRetry').className='btn primary'; }
   setTimeout(() => (r.ok && LV<LEVELS ? nb : $('bLrRetry')).focus({preventScroll:true}), 50);
 }
@@ -1712,7 +2039,7 @@ function showLevelResult(r){
 /* ============================== Party betreten / verlassen ============================== */
 function readName(){
   let n = str($('inName').value,16).trim();
-  if (!n){ n = 'Bär '+(10+Math.floor(Math.random()*90)); $('inName').value = n; }
+  if (!n){ n = T('Bär {0}', 10+Math.floor(Math.random()*90)); $('inName').value = n; }
   me.name = n; store.set('name', n);
 }
 function resetLocal(){
@@ -1720,8 +2047,8 @@ function resetLocal(){
   me.host=false; me.st='idle'; me.res=null; me.r=0; resetBody(FW/2);
 }
 async function getFactory(){
-  if (netFactory === undefined){ toast('Verbindung wird vorbereitet …'); await netReady; }
-  if (!netFactory){ toast('Multiplayer ist hier gerade nicht verfügbar. Solo geht.', 4500); return null; }
+  if (netFactory === undefined){ toast(T('Verbindung wird vorbereitet …')); await netReady; }
+  if (!netFactory){ toast(T('Multiplayer ist hier gerade nicht verfügbar. Solo geht.'), 4500); return null; }
   return netFactory;
 }
 async function enter(n, code, asHost){
@@ -1742,31 +2069,31 @@ async function createParty(){
     try { await n.open(code, true); await enter(n, code, true); busy(false); show('lobby'); renderLobby(true); return; }
     catch(e){ try{ n.close(); }catch(_){} if (e.message!=='taken'){ busy(false); toast(e.message, 4500); return; } }
   }
-  busy(false); toast('Konnte keine Party anlegen. Versuch es nochmal.');
+  busy(false); toast(T('Konnte keine Party anlegen. Versuch es nochmal.'));
 }
 async function joinParty(raw){
   readName();
   const code = str(raw,8).toUpperCase().replace(/[^A-Z0-9]/g,'');
-  if (code.length !== 5){ toast('Der Party-Code hat 5 Zeichen.'); $('inCode').focus(); return; }
+  if (code.length !== 5){ toast(T('Der Party-Code hat 5 Zeichen.')); $('inCode').focus(); return; }
   const f = await getFactory(); if (!f) return;
   busy(true, 'bJoin');
   const n = f();
   try { await n.open(code, false); }
-  catch(e){ try{ n.close(); }catch(_){} busy(false); toast(e.message || 'Beitreten hat nicht geklappt.', 4500); return; }
+  catch(e){ try{ n.close(); }catch(_){} busy(false); toast(e.message || T('Beitreten hat nicht geklappt.'), 4500); return; }
   joining = true;
   await enter(n, code, false);
   const t0 = performance.now();
   while (performance.now()-t0 < 7000 && !(HS && HS!==me) && net===n) await new Promise(r=>setTimeout(r,150));
   joining = false; busy(false);
   if (net !== n || !me.party) return;
-  if (!(HS && HS!==me)){ leave(true); toast('Keine Party mit dem Code '+code+' gefunden.', 4500); return; }
-  if (remotes.size >= MAXP){ leave(true); toast('Die Party ist voll (10 von 10).', 4500); return; }
+  if (!(HS && HS!==me)){ leave(true); toast(T('Keine Party mit dem Code {0} gefunden.', code), 4500); return; }
+  if (remotes.size >= MAXP){ leave(true); toast(T('Die Party ist voll (10 von 10).'), 4500); return; }
   lastSig=''; applyHG(performance.now());
 }
 function leave(silent){
   if (net){ try{ net.close(); }catch(e){} }
   net = null; me.party = null; mode = 'menu'; resetLocal(); setHash(''); show('menu'); refreshSoloInfo();
-  if (!silent) toast('Du hast die Party verlassen.');
+  if (!silent) toast(T('Du hast die Party verlassen.'));
 }
 function setHash(h){
   try {
@@ -1774,9 +2101,12 @@ function setHash(h){
     else if (location.hash){ if (window.claude) location.hash = ''; else history.replaceState(null,'',location.pathname+location.search); }
   } catch(e){}
 }
+let invited = false;   // über einen Einladungslink gekommen
+function btnLabels(){ $('bSolo').textContent = T('Solo: 500 Level'); $('bCreate').textContent = T(invited ? 'Neue Party erstellen' : 'Party erstellen'); $('bJoin').textContent = T('Beitreten'); }
 function busy(b, which){
-  for (const id of ['bCreate','bJoin','bSolo']){ const el=$(id); el.disabled = b; if (el._orig==null) el._orig = el.textContent; if (!b) el.textContent = el._orig; }
-  if (b && which) $(which).textContent = which==='bJoin' ? 'Suche …' : 'Verbinde …';
+  for (const id of ['bCreate','bJoin','bSolo']) $(id).disabled = b;
+  btnLabels();
+  if (b && which) $(which).textContent = T(which==='bJoin' ? 'Suche …' : 'Verbinde …');
 }
 
 /* ============================== Zeichnen ============================== */
@@ -1821,7 +2151,7 @@ const THEMES = [
 const STAGE_TINT = [null, 'rgba(255,196,110,.13)', 'rgba(120,170,255,.12)', 'rgba(255,120,100,.14)', 'rgba(60,30,110,.24)'];
 const cliffNow = () => RS ? RS.c.H : H0;   // Absprunghöhe der aktuellen Strecke
 function worldNow(){ return RS ? RS.c.world : 0; }
-function fmtH(m){ return m >= 1000 ? (m/1000).toFixed(1).replace('.', ',')+' km' : Math.round(m)+' m'; }
+function fmtH(m){ return m >= 1000 ? (m/1000).toFixed(1).replace('.', DEC)+' km' : Math.round(m)+' m'; }
 function skyAt(alt, th){
   const a = th._a || (th._a = hexRGB(th.sky[0])), b = th._b || (th._b = hexRGB(th.sky[1]));
   const t = clamp(alt/640, 0, 1), u = clamp((alt-1200)/8800, 0, 1)*0.8, d = th.night ? [2,4,16] : th.storm ? [14,20,34] : [8,24,84];
@@ -2044,8 +2374,8 @@ function render(now, dt){
       for (let x=zx0-(yb-yt); x<zx1+20; x+=34){ cx.beginPath(); cx.moveTo(x, yt); cx.lineTo(x+(yb-yt), yb); cx.stroke(); } cx.restore();
       cx.strokeStyle='#1fae6b'; cx.lineWidth=3; cx.strokeRect(zx0, yt, zx1-zx0, yb-yt);
       cx.font='900 12px Nunito, system-ui, sans-serif'; cx.textAlign='left'; cx.textBaseline='bottom'; cx.fillStyle= lite ? '#8ef0bd' : '#0b6b40';
-      cx.fillText(c.zfull ? 'FALLSCHIRM-ZONE' : 'ZONE', Math.max(X(WLf(c.zt))+6, zx0+4), yt-4);
-      cx.fillStyle = lite ? '#ffb3b5' : '#b3262b'; cx.textBaseline='top'; cx.fillText('ZU SPÄT', X(WLf(c.zb))+8, yb+5);
+      cx.fillText(T(c.zfull ? 'FALLSCHIRM-ZONE' : 'ZONE'), Math.max(X(WLf(c.zt))+6, zx0+4), yt-4);
+      cx.fillStyle = lite ? '#ffb3b5' : '#b3262b'; cx.textBaseline='top'; cx.fillText(T('ZU SPÄT'), X(WLf(c.zb))+8, yb+5);
     }
     // Hindernisse im sichtbaren Bereich
     const g0 = Math.max(0, Math.floor((top-VIEWm-30)/c.gs)), g1 = Math.floor((top+30)/c.gs), mark = ++drawSeq;
@@ -2084,7 +2414,7 @@ function render(now, dt){
       const y=Y(a), onRock = a < rimA && (labIn ? WRf(a) < FW-9 : true);
       cx.fillStyle = onRock || lite || a > 5000 ? 'rgba(240,246,255,.75)' : 'rgba(13,34,64,.55)';
       cx.fillRect(X(FW)-8, y-1, 8, 2);
-      if (a%100===0) cx.fillText(a >= 1000 ? (a/1000).toFixed(1).replace('.', ',')+' km' : a+' m', labIn ? X(FW)-11 : X(FW)+6, y);
+      if (a%100===0) cx.fillText(a >= 1000 ? (a/1000).toFixed(1).replace('.', DEC)+' km' : a+' m', labIn ? X(FW)-11 : X(FW)+6, y);
     }
   }
   // Flugzeug
@@ -2206,15 +2536,15 @@ let liveSig = '';
 function hud(now){
   if (screen!=='game' || !RS) return;
   const c = RS.c;
-  if (mode==='level') setT($('hRound'), 'Level '+LV+' · '+fmtH(c.H)+'\nLimit '+fmt(c.limit*1000)+' s');
-  else if (HG) setT($('hRound'), 'Runde '+HG.r+'/'+HG.rounds+' · '+fmtH(c.H)+'\nStufe '+c.level);
+  if (mode==='level') setT($('hRound'), T('Level {0}', LV)+' · '+fmtH(c.H)+'\n'+T('Limit {0} s', fmt(c.limit*1000)));
+  else if (HG) setT($('hRound'), T('Runde {0}/{1}', HG.r, HG.rounds)+' · '+fmtH(c.H)+'\n'+T('Stufe {0}', c.level));
   let tm = 0;
   if (!RS.spectate){ tm = me.res && me.res.t!=null ? me.res.t : Math.max(0, Math.min((mode==='level' ? c.limit : c.roundMax)*1000, now-RS.go)); }
   else tm = Math.max(0, now-RS.go);
   setT($('hTime'), fmt(tm));
   if (mode==='level' && now >= RS.go) setCls($('tPill'), 'pill ' + (tm <= c.s3*1000 ? 'ok' : tm <= c.limit*1000 - Math.min(1500, (c.limit-c.s3)*400) ? 'warn' : 'over'));
   else setCls($('tPill'), 'pill');
-  setT($('hAlt'), RS.spectate ? 'Zuschauen' : Math.round(me.y)+' m · '+Math.round(Math.max(0,me.vy)*3.6)+' km/h');
+  setT($('hAlt'), RS.spectate ? T('Zuschauen') : Math.round(me.y)+' m · '+Math.round(Math.max(0,me.vy)*3.6)+' km/h');
   // Startlichter
   const lt = $('lights'), first = me.st==='cliff' || RS.spectate;
   if (first && now < RS.go + 900){
@@ -2226,26 +2556,26 @@ function hud(now){
   const big = $('big');
   if (now < RS.bigUntil){ setT(big, RS.big); setCls(big, 'on '+RS.bigCls); }
   else if (me.st==='landed' && me.res && now-RS.landedAt < 2400){ setT(big, fmt(me.res.t)+' s'); setCls(big, 'on small good'); }
-  else if (first && now < RS.ls){ setT(big, mode==='level' ? 'Level '+LV : 'Bereit?'); setCls(big, 'on small'); }
+  else if (first && now < RS.ls){ setT(big, mode==='level' ? T('Level {0}', LV) : T('Bereit?')); setCls(big, 'on small'); }
   else setCls(big, '');
   // Hinweiszeile
   let h='', cl='on';
-  if (RS.spectate) h='Runde läuft. Du bist ab der nächsten dabei';
+  if (RS.spectate) h=T('Runde läuft. Du bist ab der nächsten dabei');
   else if (now < RS.flashUntil){ h=RS.flash; cl='on '+RS.flashCls; }
   else switch(me.st){
-    case 'cliff': h = now < RS.go ? 'Lichter aus = tippen' : 'Tippen = springen'; cl = now < RS.go ? 'on' : 'on hot'; break;
-    case 'cliff2': h='Tippen = nochmal springen'; cl='on hot'; break;
-    case 'fall': if (me.stun>0){ h='Autsch!'; cl='on bad'; } else if (me.y > c.zt){ h = me.y <= c.zt + 60 ? 'Gleich kommt die Zone' : me.y > c.rim + 5 && me.y < c.rim + 260 && c.rim < c.H - 40 ? 'Gleich kommt die Schlucht' : 'Mit ◀ ▶ ausweichen'; } else if (me.y >= c.zb){ if (inZone(c, me.x, me.y, tGo(now))){ h='Jetzt tippen = Fallschirm!'; cl='on hot'; } else { h='Lenk in die grüne Zone!'; cl='on bad'; } } else { h='Zu spät …'; cl='on bad'; } break;
-    case 'chute': h='Du gleitest runter …'; break;
-    case 'splat': h='Platsch!'; cl='on bad'; break;
-    case 'crash': h='Abgestürzt!'; cl='on bad'; break;
-    case 'landed': h= mode==='level' ? 'Gelandet!' : 'Gelandet! Warte auf die anderen'; cl='on good'; break;
-    case 'out': h='Zeit abgelaufen'; cl='on bad'; break;
+    case 'cliff': h = T(now < RS.go ? 'Lichter aus = tippen' : 'Tippen = springen'); cl = now < RS.go ? 'on' : 'on hot'; break;
+    case 'cliff2': h=T('Tippen = nochmal springen'); cl='on hot'; break;
+    case 'fall': if (me.stun>0){ h=T('Autsch!'); cl='on bad'; } else if (me.y > c.zt){ h = T(me.y <= c.zt + 60 ? 'Gleich kommt die Zone' : me.y > c.rim + 5 && me.y < c.rim + 260 && c.rim < c.H - 40 ? 'Gleich kommt die Schlucht' : 'Mit ◀ ▶ ausweichen'); } else if (me.y >= c.zb){ if (inZone(c, me.x, me.y, tGo(now))){ h=T('Jetzt tippen = Fallschirm!'); cl='on hot'; } else { h=T('Lenk in die grüne Zone!'); cl='on bad'; } } else { h=T('Zu spät …'); cl='on bad'; } break;
+    case 'chute': h=T('Du gleitest runter …'); break;
+    case 'splat': h=T('Platsch!'); cl='on bad'; break;
+    case 'crash': h=T('Abgestürzt!'); cl='on bad'; break;
+    case 'landed': h= T(mode==='level' ? 'Gelandet!' : 'Gelandet! Warte auf die anderen'); cl='on good'; break;
+    case 'out': h=T('Zeit abgelaufen'); cl='on bad'; break;
   }
   setT($('hint'), h); setCls($('hint'), cl);
   // Live-Rangliste (Mehrspieler)
   const rows = [];
-  if (mode==='party') for (const cid of RS.lanes){ const s=stOf(cid); if (s && s.res && s.res.k===RS.key && s.res.t!=null) rows.push([s.res.t, cid===me.cid ? 'Du' : s.name]); }
+  if (mode==='party') for (const cid of RS.lanes){ const s=stOf(cid); if (s && s.res && s.res.k===RS.key && s.res.t!=null) rows.push([s.res.t, cid===me.cid ? T('Du') : s.name]); }
   rows.sort((a,b)=>a[0]-b[0]);
   const sig = rows.map(r=>r.join()).join('|');
   if (sig !== liveSig){
@@ -2295,7 +2625,7 @@ addEventListener('blur', () => { input.L=input.R=input.kL=input.kR=false; });
 $('bCreate').addEventListener('click', () => { SFX.init(); createParty(); });
 $('bJoin').addEventListener('click', () => { SFX.init(); joinParty($('inCode').value); });
 $('bSolo').addEventListener('click', () => { SFX.init(); readName(); openLevels(true); });
-$('bUnlock').addEventListener('click', () => { PROG.all = !PROG.all; store.set('unlock', PROG.all ? '1' : '0'); renderLevels(); toast(PROG.all ? 'Testmodus an: Alle 500 Level sind offen.' : 'Testmodus aus: Level müssen wieder freigespielt werden.'); });
+$('bUnlock').addEventListener('click', () => { PROG.all = !PROG.all; store.set('unlock', PROG.all ? '1' : '0'); renderLevels(); toast(T(PROG.all ? 'Testmodus an: Alle 500 Level sind offen.' : 'Testmodus aus: Level müssen wieder freigespielt werden.')); });
 $('bLvBack').addEventListener('click', () => { show('menu'); refreshSoloInfo(); });
 $('bLvGo').addEventListener('click', () => { SFX.init(); startLevel(PROG.done()>=LEVELS ? LEVELS : PROG.next()); });
 $('bLrNext').addEventListener('click', () => startLevel(LV+1));
@@ -2304,11 +2634,11 @@ $('bLrMenu').addEventListener('click', () => openLevels(true));
 $('bRetry').addEventListener('click', () => { if (mode==='level') startLevel(LV); });
 $('inName').addEventListener('input', e => store.set('name', str(e.target.value,16).trim()));   // Name übersteht auch ein Neuladen der Seite
 $('inCode').addEventListener('input', e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5); });
-$('bCopyLink').addEventListener('click', () => { const l = partyLink(me.party); if (!l) return; copy(l, 'Link kopiert. Schick ihn deinen Freunden.'); });
-$('bCopyCode').addEventListener('click', () => copy(me.party, 'Code '+me.party+' kopiert.'));
+$('bCopyLink').addEventListener('click', () => { const l = partyLink(me.party); if (!l) return; copy(l, T('Link kopiert. Schick ihn deinen Freunden.')); });
+$('bCopyCode').addEventListener('click', () => copy(me.party, T('Code {0} kopiert.', me.party)));
 function copy(txt, ok){
   let p; try { p = navigator.clipboard.writeText(txt); } catch(e){ p = Promise.reject(e); }
-  p.then(() => toast(ok), () => { const el=$('lLink'); el.value = txt; el.focus(); el.select(); toast('Kopieren ging nicht. Der Text ist markiert, kopier ihn selbst.'); });
+  p.then(() => toast(ok), () => { const el=$('lLink'); el.value = txt; el.focus(); el.select(); toast(T('Kopieren ging nicht. Der Text ist markiert, kopier ihn selbst.')); });
 }
 $('segRounds').addEventListener('click', e => { const b=e.target.closest('button'); if (!b || !me.host || !G) return; G.rounds = +b.dataset.r; store.set('rounds', String(G.rounds)); pushState(true); renderLobby(true); });
 $('segDiff').addEventListener('click', e => { const b=e.target.closest('button'); if (!b || !me.host || !G) return; G.diff = +b.dataset.d; store.set('diff', String(G.diff)); pushState(true); renderLobby(true); });
@@ -2323,10 +2653,10 @@ $('sdNo').addEventListener('click', closeSkinDlg);
 $('bBearsX').addEventListener('click', closeBears);
 $('bears').addEventListener('click', e => { if (e.target.id==='bears') closeBears(); });
 $('skinDlg').addEventListener('click', e => { if (e.target.id==='skinDlg') closeSkinDlg(); });
-$('sdYes').addEventListener('click', () => { const i = dlgSkin; if (i < 0) return; closeSkinDlg(); if (PROG.buy(i)){ selectSkin(i); SFX.win(); vibrate(40); toast(SKINS[i].n+' freigeschaltet!'); } else skinUI(); });
+$('sdYes').addEventListener('click', () => { const i = dlgSkin; if (i < 0) return; closeSkinDlg(); if (PROG.buy(i)){ selectSkin(i); SFX.win(); vibrate(40); toast(T('{0} freigeschaltet!', T(SKINS[i].n))); } else skinUI(); });
 $('cfYes').addEventListener('click', () => { $('confirm').classList.remove('on'); leave(); });
 $('bMute').addEventListener('click', () => { SFX.on=!SFX.on; store.set('mute', SFX.on?'0':'1'); SFX.init(); muteUI(); });
-function muteUI(){ $('muteWave').style.display = SFX.on ? '' : 'none'; $('bMute').setAttribute('aria-label', SFX.on ? 'Ton aus' : 'Ton an'); }
+function muteUI(){ $('muteWave').style.display = SFX.on ? '' : 'none'; $('bMute').setAttribute('aria-label', T(SFX.on ? 'Ton aus' : 'Ton an')); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) lastT = performance.now(); });
 
 /* ============================== Als App installieren (Web-App) ============================== */
@@ -2335,31 +2665,61 @@ const HAS_MANIFEST = !!document.querySelector('link[rel="manifest"]');
 let installEvt = null;
 if (HAS_MANIFEST && !IS_APP && 'serviceWorker' in navigator && location.protocol.startsWith('http')){ try { navigator.serviceWorker.register('sw.js').catch(()=>{}); } catch(e){} }
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('bInstall').hidden = false; });
-addEventListener('appinstalled', () => { $('bInstall').hidden = true; toast('Bear Jump ist jetzt installiert.'); });
+addEventListener('appinstalled', () => { $('bInstall').hidden = true; toast(T('Bear Jump ist jetzt installiert.')); });
 $('bInstall').addEventListener('click', async () => { if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch(e){} installEvt = null; $('bInstall').hidden = true; });
 function installUI(){
   let standalone = false; try { standalone = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true; } catch(e){}
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints > 1);
-  if (HAS_MANIFEST && !IS_APP && !standalone && ios){ $('installHint').hidden = false; $('installHint').textContent = 'Als App installieren: in Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.'; }
+  if (HAS_MANIFEST && !IS_APP && !standalone && ios){ $('installHint').hidden = false; $('installHint').textContent = T('Als App installieren: in Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.'); }
 }
+
+/* ============================== Sprache umstellen ============================== */
+let netKind;   // undefined = Verbindung wird noch vorbereitet
+function netInfoUI(){
+  const k = netKind;
+  $('netInfo').textContent = k===undefined ? T('Verbindung wird vorbereitet …')
+    : k==='room' ? T('Mehrspieler läuft über Claude. Mitspieler brauchen Zugriff auf diese Seite.')
+    : k==='peer' ? T('Mehrspieler per Direktverbindung: Party erstellen, Link schicken, los.')
+    : k==='local' ? T('Testmodus: Mehrspieler zwischen Tabs in diesem Browser.')
+    : T('Mehrspieler ist hier gerade nicht verfügbar. Solo geht.');
+}
+/* Setzt alle Texte in der gewählten Sprache: feste Texte aus dem HTML, dann alles, was das Spiel selbst aufbaut */
+function applyLang(){
+  document.documentElement.lang = LANG;
+  for (const el of document.querySelectorAll('[data-t]')) for (const nd of el.childNodes){
+    if (nd.nodeType !== 3 || !nd.nodeValue.trim()) continue;
+    if (nd._de == null) nd._de = nd.nodeValue;
+    const m = nd._de.match(/^(\s*)([\s\S]*?)(\s*)$/); nd.nodeValue = m[1]+T(m[2])+m[3];
+  }
+  for (const el of document.querySelectorAll('[data-ta]')){ if (el._deA == null) el._deA = el.getAttribute('aria-label'); el.setAttribute('aria-label', T(el._deA)); }
+  for (const el of document.querySelectorAll('[data-tp]')){ if (el._deP == null) el._deP = el.getAttribute('placeholder'); el.setAttribute('placeholder', T(el._deP)); }
+  for (const a of document.querySelectorAll('a[data-lhref]')) a.setAttribute('href', a.dataset.lhref+(LANG==='de' ? '#de' : ''));
+  for (const b of $('langSw').children){ const on = b.dataset.lang===LANG; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  // was das Spiel einmal aufbaut und dann nur noch auffrischt, wird neu aufgebaut
+  $('pick')._sig = $('pick2')._sig = null;
+  for (const id of ['bearList','worlds']){ const el = $(id); el._built = false; el.textContent = ''; }
+  btnLabels(); skinUI(); muteUI(); refreshSoloInfo(); netInfoUI(); installUI();
+  if (screen==='levels') renderLevels();
+  if (screen==='lobby') renderLobby(true);
+}
+function setLang(l){
+  if ((l!=='de' && l!=='en') || l===LANG) return;
+  LANG = l; DEC = l==='en' ? '.' : ','; store.set('lang', l);
+  applyLang();
+}
+$('langSw').addEventListener('click', e => { const b = e.target.closest('button[data-lang]'); if (b){ SFX.init(); setLang(b.dataset.lang); } });
 
 /* ============================== Start ============================== */
 (function init(){
   $('logo').src = icon(0);
   me.name = store.get('name') || ''; $('inName').value = me.name;
   PROG.load(); pickStored();
-  skinUI(); muteUI();
-  refreshSoloInfo(); PROG.connect(); installUI();
   const m = location.hash.match(/^#party-([A-Za-z0-9]{5})$/);
-  if (m){ const code=m[1].toUpperCase(); $('inCode').value=code; $('invite').hidden=false; $('invCode').textContent=code; setT($('bCreate'),'Neue Party erstellen'); $('bCreate').classList.remove('primary'); $('bJoin').classList.add('primary'); }
-  netReady.then(f => {
-    const k = f ? f().kind : null;
-    $('netInfo').textContent = k==='room' ? 'Mehrspieler läuft über Claude. Mitspieler brauchen Zugriff auf diese Seite.'
-      : k==='peer' ? 'Mehrspieler per Direktverbindung: Party erstellen, Link schicken, los.'
-      : k==='local' ? 'Testmodus: Mehrspieler zwischen Tabs in diesem Browser.'
-      : 'Mehrspieler ist hier gerade nicht verfügbar. Solo geht.';
-  });
-  window.__pf = { me, get HG(){ return HG; }, get RS(){ return RS; }, remotes, get screen(){ return screen; }, get mode(){ return mode; }, join: c => joinParty(c), create: () => createParty(), tap, startLevel, PROG, getCourse, heightOf, get net(){ return net; } };
+  if (m){ const code=m[1].toUpperCase(); $('inCode').value=code; $('invite').hidden=false; $('invCode').textContent=code; invited = true; $('bCreate').classList.remove('primary'); $('bJoin').classList.add('primary'); }
+  applyLang();   // alle Texte, Bären-Auswahl, Honig, Solo-Info
+  PROG.connect();
+  netReady.then(f => { netKind = f ? f().kind : null; netInfoUI(); });
+  window.__pf = { get lang(){ return LANG; }, setLang, T, EN, me, get HG(){ return HG; }, get RS(){ return RS; }, remotes, get screen(){ return screen; }, get mode(){ return mode; }, join: c => joinParty(c), create: () => createParty(), tap, startLevel, PROG, getCourse, heightOf, get net(){ return net; } };
   requestAnimationFrame(frame);
 })();
 </script>
