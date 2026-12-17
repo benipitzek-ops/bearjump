@@ -392,13 +392,17 @@ details.world .lvb:not(.next):not(.done){background:#fff}
 'use strict';
 /* ============================== Konstanten & Helfer ============================== */
 const Q = new URLSearchParams(location.search);
+/* Testfunktionen: Knopf „Testmodus“ (alle Level offen), die Adresszusätze ?bot, ?net, ?peer, ?peerlib und window.__pf für die Prüfläufe.
+   Im Claude-Artifact und im Quelltext an. Die öffentliche Web-Fassung setzt TEST beim Bauen auf false, dort gibt es nichts davon. */
+const TEST = false;
+const QT = k => TEST ? Q.get(k) : null;   // Adresszusätze, die nur zum Testen gelten
 const ARTIFACT_URL = '';   // Adresse dieser Seite bei Claude (für Einladungslinks)
 const WEB_URL = "https://bearjump.netdrafts.com/";                       // öffentliche Adresse der Web-Version, damit die App Einladungslinks bauen kann
 const MAXP = 10;
 const PTS = [12,10,8,7,6,5,4,3,2,1];
 const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const PEER_PFX = 'bearjump-';
-const PEER_SRC = [Q.get('peerlib'), 'peerjs.min.js'].filter(Boolean);
+const PEER_SRC = ['peerjs.min.js'];
 const LIGHT = 800;                        // ms zwischen den Startlichtern
 const FUR = {
   brown:{fur:'#8a5a2e', belly:'#dcb68b', ear:'#5e3a1a', paw:'#5e3a1a'},
@@ -450,7 +454,7 @@ const TRAILS = {
 const SKMAX = SKINS.length-1, SKIN_ID = {}, FREE = [];
 SKINS.forEach((sk,i) => { SKIN_ID[sk.id] = i; if (!sk.r) FREE.push(i); });
 const PICK_ORDER = SKINS.map((sk,i) => i).sort((a,b) => SKINS[a].r - SKINS[b].r || a - b);
-const BOT = Q.get('bot') === '1';
+const BOT = QT('bot') === '1';
 const DIFF = [{n:'Leicht', base:1, step:1}, {n:'Mittel', base:11, step:14}, {n:'Schwer', base:100, step:38}, {n:'Extrem', base:290, step:32}];   // Mehrspieler: Start-Stufe und Anstieg je Runde
 
 const $ = id => document.getElementById(id);
@@ -1363,7 +1367,7 @@ function loadPeerLib(){
 function PeerNet(){ /* Direktverbindung (WebRTC): der Host verteilt die Zustände an alle */
   let peer=null, conn=null, isHost=false, conns=new Map(), states=new Map(), seen=new Map(), me=null, listCb=()=>{}, closeCb=()=>{};
   let timer=0, dirty=false, closed=false, lastBeat=0, lastRx=0;
-  function opts(){ const o={debug:0}; const h=Q.get('peer'); if (h){ const p=h.split(':'); o.host=p[0]; o.port=+p[1]||9000; o.path='/'; o.secure=false; } return o; }
+  function opts(){ const o={debug:0}; const h=QT('peer'); if (h){ const p=h.split(':'); o.host=p[0]; o.port=+p[1]||9000; o.path='/'; o.secure=false; } return o; }
   function fail(msg){ if (closed) return; shut(); closeCb(msg); }
   function shut(){ closed=true; clearInterval(timer); timer=0; try{ conn && conn.close(); }catch(e){} for (const c of conns.values()){ try{ c.close(); }catch(e){} } conns.clear(); states.clear(); try{ peer && peer.destroy(); }catch(e){} peer=null; conn=null; }
   function hostLoop(){
@@ -1433,8 +1437,8 @@ function PeerNet(){ /* Direktverbindung (WebRTC): der Host verteilt die Zuständ
 }
 let netFactory = undefined;   // undefined = noch unbekannt, null = kein Multiplayer
 const netReady = (async () => {
-  if (Q.get('net')==='local') return (netFactory = () => LocalNet());
-  if (Q.get('peer') || Q.get('net')==='peer') return (netFactory = () => PeerNet());
+  if (QT('net')==='local') return (netFactory = () => LocalNet());
+  if (QT('peer') || QT('net')==='peer') return (netFactory = () => PeerNet());
   if (!(window.claude && typeof window.claude.use==='function')) await new Promise(r=>setTimeout(r,500));
   if (window.claude && typeof window.claude.use==='function'){
     let room=null; try { room = await window.claude.use('room'); } catch(e){}
@@ -1470,8 +1474,8 @@ const PROG = {
   stars(n){ return this.lv[n] ? this.lv[n][0] : 0; },
   best(n){ return this.lv[n] ? this.lv[n][1] : 0; },
   next(){ let u=1; while (u < LEVELS && this.stars(u) > 0) u++; return u; },
-  all: store.get('unlock') === '1',   // Testmodus: alle Level offen
-  open(n){ return this.all || n===1 || this.stars(n-1) > 0; },
+  all: TEST && store.get('unlock') === '1',   // Testmodus: alle Level offen (nur mit TEST)
+  open(n){ return (TEST && this.all) || n===1 || this.stars(n-1) > 0; },
   done(){ let d=0; for (let i=1;i<=LEVELS;i++) if (this.stars(i)>0) d++; return d; },
   total(){ let s=0; for (let i=1;i<=LEVELS;i++) s += this.stars(i); return s; },
   record(n, stars, t, rx, pct){
@@ -2625,7 +2629,7 @@ addEventListener('blur', () => { input.L=input.R=input.kL=input.kR=false; });
 $('bCreate').addEventListener('click', () => { SFX.init(); createParty(); });
 $('bJoin').addEventListener('click', () => { SFX.init(); joinParty($('inCode').value); });
 $('bSolo').addEventListener('click', () => { SFX.init(); readName(); openLevels(true); });
-$('bUnlock').addEventListener('click', () => { PROG.all = !PROG.all; store.set('unlock', PROG.all ? '1' : '0'); renderLevels(); toast(T(PROG.all ? 'Testmodus an: Alle 500 Level sind offen.' : 'Testmodus aus: Level müssen wieder freigespielt werden.')); });
+$('bUnlock').addEventListener('click', () => { if (!TEST) return; PROG.all = !PROG.all; store.set('unlock', PROG.all ? '1' : '0'); renderLevels(); toast(T(PROG.all ? 'Testmodus an: Alle 500 Level sind offen.' : 'Testmodus aus: Level müssen wieder freigespielt werden.')); });
 $('bLvBack').addEventListener('click', () => { show('menu'); refreshSoloInfo(); });
 $('bLvGo').addEventListener('click', () => { SFX.init(); startLevel(PROG.done()>=LEVELS ? LEVELS : PROG.next()); });
 $('bLrNext').addEventListener('click', () => startLevel(LV+1));
@@ -2716,10 +2720,11 @@ $('langSw').addEventListener('click', e => { const b = e.target.closest('button[
   PROG.load(); pickStored();
   const m = location.hash.match(/^#party-([A-Za-z0-9]{5})$/);
   if (m){ const code=m[1].toUpperCase(); $('inCode').value=code; $('invite').hidden=false; $('invCode').textContent=code; invited = true; $('bCreate').classList.remove('primary'); $('bJoin').classList.add('primary'); }
+  $('bUnlock').hidden = !TEST;
   applyLang();   // alle Texte, Bären-Auswahl, Honig, Solo-Info
   PROG.connect();
   netReady.then(f => { netKind = f ? f().kind : null; netInfoUI(); });
-  window.__pf = { get lang(){ return LANG; }, setLang, T, EN, me, get HG(){ return HG; }, get RS(){ return RS; }, remotes, get screen(){ return screen; }, get mode(){ return mode; }, join: c => joinParty(c), create: () => createParty(), tap, startLevel, PROG, getCourse, heightOf, get net(){ return net; } };
+  if (TEST) window.__pf = { get lang(){ return LANG; }, setLang, T, EN, me, get HG(){ return HG; }, get RS(){ return RS; }, remotes, get screen(){ return screen; }, get mode(){ return mode; }, join: c => joinParty(c), create: () => createParty(), tap, startLevel, PROG, getCourse, heightOf, get net(){ return net; } };
   requestAnimationFrame(frame);
 })();
 </script>
