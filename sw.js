@@ -1,5 +1,5 @@
 /* Bear Jump: Service Worker. Seite zuerst aus dem Netz (damit Updates sofort ankommen), sonst aus dem Speicher; feste Dateien aus dem Speicher. */
-const VERSION = '8a5ec8bb33';
+const VERSION = '87f713cb6c';
 const CACHE = 'bearjump-' + VERSION;
 const FILES = ["./", "datenschutz.html", "fonts/lilita-one-latin-400-normal.woff2", "fonts/nunito-latin-wght-normal.woff2", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-32.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "peerjs.min.js"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
