@@ -398,6 +398,7 @@ const TEST = false;
 const QT = k => TEST ? Q.get(k) : null;   // Adresszusätze, die nur zum Testen gelten
 const ARTIFACT_URL = '';   // Adresse dieser Seite bei Claude (für Einladungslinks)
 const WEB_URL = "https://bearjump.netdrafts.com/";                       // öffentliche Adresse der Web-Version, damit die App Einladungslinks bauen kann
+const COUNT_URL = "https://netdrafts.com/wp-json/bearjump/v1/z";                     // Adresse des anonymen Zählers. Nur die Web-Fassung setzt sie (build_web.py); hier und im Artifact bleibt sie leer, dann wird nichts gemeldet
 const MAXP = 10;
 const PTS = [12,10,8,7,6,5,4,3,2,1];
 const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -1666,6 +1667,7 @@ function startLevel(n){
   me.res = null; me.bumps = 0; resetBody(RS.x0); me.st = 'cliff';
   parts.length = 0; cam.snap = true; input.L = input.R = false;
   show('game');
+  count('solo', true);
 }
 function flash(msg, cls, ms){ if (!RS) return; RS.flash=msg; RS.flashCls=cls||''; RS.flashUntil=performance.now()+(ms||1300); }
 function bigMsg(msg, cls, ms){ if (!RS) return; RS.big=msg; RS.bigCls=cls||''; RS.bigUntil=performance.now()+(ms||1200); }
@@ -2070,7 +2072,7 @@ async function createParty(){
   busy(true, 'bCreate');
   for (let i=0; i<4; i++){
     const code = genCode(), n = f();
-    try { await n.open(code, true); await enter(n, code, true); busy(false); show('lobby'); renderLobby(true); return; }
+    try { await n.open(code, true); await enter(n, code, true); busy(false); show('lobby'); renderLobby(true); count('party'); return; }
     catch(e){ try{ n.close(); }catch(_){} if (e.message!=='taken'){ busy(false); toast(e.message, 4500); return; } }
   }
   busy(false); toast(T('Konnte keine Party anlegen. Versuch es nochmal.'));
@@ -2093,6 +2095,7 @@ async function joinParty(raw){
   if (!(HS && HS!==me)){ leave(true); toast(T('Keine Party mit dem Code {0} gefunden.', code), 4500); return; }
   if (remotes.size >= MAXP){ leave(true); toast(T('Die Party ist voll (10 von 10).'), 4500); return; }
   lastSig=''; applyHG(performance.now());
+  count('join');
 }
 function leave(silent){
   if (net){ try{ net.close(); }catch(e){} }
@@ -2713,6 +2716,18 @@ function setLang(l){
 }
 $('langSw').addEventListener('click', e => { const b = e.target.closest('button[data-lang]'); if (b){ SFX.init(); setLang(b.dataset.lang); } });
 
+/* ============================== Zähler ==============================
+   Die Web-Fassung meldet an den eigenen Webspace, dass das Spiel gestartet ('start'), ein Solo-Level begonnen ('solo', einmal pro Start),
+   eine Party erstellt ('party') oder betreten ('join') wurde. Mitgeschickt werden nur dieses Wort, die Spielsprache und ob das Spiel als App läuft.
+   Kein Cookie (credentials:'omit'), keine Kennung, und am Gerät wird dafür nichts gespeichert. Dort wird nur eine Tagessumme erhöht. */
+const countOnce = new Set();
+function count(e, once){
+  if (!COUNT_URL || (once && countOnce.has(e))) return;
+  countOnce.add(e);
+  let app = IS_APP; try { app = app || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch(_){}
+  try { fetch(COUNT_URL, { method:'POST', mode:'no-cors', credentials:'omit', cache:'no-store', keepalive:true, body:'e='+e+'&l='+LANG+(app ? '&a=1' : '') }).catch(() => {}); } catch(_){}
+}
+
 /* ============================== Start ============================== */
 (function init(){
   $('logo').src = icon(0);
@@ -2726,6 +2741,7 @@ $('langSw').addEventListener('click', e => { const b = e.target.closest('button[
   netReady.then(f => { netKind = f ? f().kind : null; netInfoUI(); });
   if (TEST) window.__pf = { get lang(){ return LANG; }, setLang, T, EN, me, get HG(){ return HG; }, get RS(){ return RS; }, remotes, get screen(){ return screen; }, get mode(){ return mode; }, join: c => joinParty(c), create: () => createParty(), tap, startLevel, PROG, getCourse, heightOf, get net(){ return net; } };
   requestAnimationFrame(frame);
+  count('start', true);
 })();
 </script>
 </body>
